@@ -238,7 +238,6 @@ class _ReceivePageState extends State<ReceivePage> with Refena {
                                         launchUrl(Uri.parse(vm.message!), mode: LaunchMode.externalApplication);
                                         vm.onAccept();
                                         context.global.dispatch(NavigateAction.popUntil<WebSharePage>());
-                                        return;
                                       },
                                     ),
                                 ],
@@ -278,7 +277,7 @@ class _ReceivePageState extends State<ReceivePage> with Refena {
         context.global.dispatch(NavigateAction.popUntil<WebSharePage>());
         return KeyEventResult.handled;
       // Only while no button is focused, so that Enter still activates the focused button.
-      // Select is the OK key of a D-pad center of a TV remote.
+      // Select is the OK key of a TV remote (D-pad center).
       case LogicalKeyboardKey.enter || LogicalKeyboardKey.numpadEnter || LogicalKeyboardKey.select when node.hasPrimaryFocus:
         if (ref.read(selectedReceivingFilesProvider).isNotEmpty) {
           vm.onAccept();
