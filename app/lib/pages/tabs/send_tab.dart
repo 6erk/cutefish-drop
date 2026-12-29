@@ -19,6 +19,7 @@ import 'package:localsend_app/util/native/file_picker.dart';
 import 'package:localsend_app/util/native/platform_check.dart';
 import 'package:localsend_app/widget/big_button.dart';
 import 'package:localsend_app/widget/custom_icon_button.dart';
+import 'package:localsend_app/widget/cutefish.dart';
 import 'package:localsend_app/widget/dialogs/add_file_dialog.dart';
 import 'package:localsend_app/widget/dialogs/send_mode_help_dialog.dart';
 import 'package:localsend_app/widget/file_thumbnail.dart';
@@ -26,17 +27,13 @@ import 'package:localsend_app/widget/list_tile/device_list_tile.dart';
 import 'package:localsend_app/widget/list_tile/device_placeholder_list_tile.dart';
 import 'package:localsend_app/widget/opacity_slideshow.dart';
 import 'package:localsend_app/widget/responsive_builder.dart';
-import 'package:localsend_app/widget/responsive_list_view.dart';
-import 'package:localsend_app/widget/responsive_wrap_view.dart';
 import 'package:localsend_app/widget/rotating_widget.dart';
-import 'package:localsend_app/widget/tv_focus_ring.dart';
 import 'package:localsend_isolates/model/device.dart';
 import 'package:localsend_isolates/model/session_status.dart';
 import 'package:localsend_isolates/util/file_size_helper.dart';
 import 'package:refena_flutter/refena_flutter.dart';
 import 'package:routerino/routerino.dart';
 
-const _horizontalPadding = 15.0;
 final pickerOptions = FilePickerOption.getOptionsForPlatform();
 
 class SendTab extends StatelessWidget {
@@ -51,136 +48,19 @@ class SendTab extends StatelessWidget {
         final sizingInformation = SizingInformation(MediaQuery.sizeOf(context).width);
         final buttonWidth = sizingInformation.isDesktop ? BigButton.desktopWidth : BigButton.mobileWidth;
         final ref = context.ref;
-        return ResponsiveListView(
-          padding: EdgeInsets.zero,
+        final palette = CutefishPalette.of(context);
+        final totalSize = vm.selectedFiles.fold<int>(0, (prev, curr) => prev + curr.size).asReadableFileSize;
+
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            const SizedBox(height: 20),
-            if (vm.selectedFiles.isEmpty) ...[
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: _horizontalPadding),
-                child: Text(
-                  t.sendTab.selection.title,
-                  style: Theme.of(context).textTheme.titleMedium,
-                ),
-              ),
-              ResponsiveWrapView(
-                outerHorizontalPadding: 15,
-                outerVerticalPadding: 10,
-                childPadding: 10,
-                minChildWidth: buttonWidth,
-                children: pickerOptions.map((option) {
-                  return BigButton(
-                    icon: option.icon,
-                    label: option.label,
-                    filled: false,
-                    onTap: () async => ref.global.dispatchAsync(
-                      PickFileAction(
-                        option: option,
-                        context: context,
-                      ),
-                    ),
-                  );
-                }).toList(),
-              ),
-            ] else ...[
-              Card(
-                margin: const EdgeInsets.only(bottom: 10, left: _horizontalPadding, right: _horizontalPadding),
-                child: Padding(
-                  padding: const EdgeInsetsDirectional.only(start: 15, top: 5, bottom: 15),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Text(
-                            t.sendTab.selection.title,
-                            style: Theme.of(context).textTheme.titleMedium,
-                          ),
-                          const Spacer(),
-                          CustomIconButton(
-                            onPressed: () => ref.redux(selectedSendingFilesProvider).dispatch(ClearSelectionAction()),
-                            child: Icon(Icons.close, color: Theme.of(context).colorScheme.secondary),
-                          ),
-                          const SizedBox(width: 5),
-                        ],
-                      ),
-                      const SizedBox(height: 5),
-                      Text(t.sendTab.selection.files(files: vm.selectedFiles.length)),
-                      Text(t.sendTab.selection.size(size: vm.selectedFiles.fold(0, (prev, curr) => prev + curr.size).asReadableFileSize)),
-                      const SizedBox(height: 10),
-                      SizedBox(
-                        height: defaultThumbnailSize,
-                        child: ListView.builder(
-                          scrollDirection: Axis.horizontal,
-                          itemCount: vm.selectedFiles.length,
-                          itemBuilder: (context, index) {
-                            final file = vm.selectedFiles[index];
-                            return Padding(
-                              padding: const EdgeInsets.only(right: 10),
-                              child: SmartFileThumbnail.fromCrossFile(file),
-                            );
-                          },
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      Row(
-                        mainAxisAlignment: MainAxisAlignment.end,
-                        children: [
-                          TextButton(
-                            style: TextButton.styleFrom(
-                              foregroundColor: Theme.of(context).colorScheme.onSurface,
-                            ),
-                            onPressed: () async {
-                              await context.push(() => const SelectedFilesPage());
-                            },
-                            child: Text(t.general.edit),
-                          ),
-                          const SizedBox(width: 15),
-                          ElevatedButton.icon(
-                            style: ElevatedButton.styleFrom(
-                              backgroundColor: Theme.of(context).colorScheme.primary,
-                              foregroundColor: Theme.of(context).colorScheme.onPrimary,
-                            ),
-                            onPressed: () async {
-                              if (pickerOptions.length == 1) {
-                                // open directly
-                                await ref.global.dispatchAsync(
-                                  PickFileAction(
-                                    option: pickerOptions.first,
-                                    context: context,
-                                  ),
-                                );
-                                return;
-                              }
-                              await AddFileDialog.open(
-                                context: context,
-                                options: pickerOptions,
-                              );
-                            },
-                            icon: const Icon(Icons.add),
-                            label: Text(t.general.add),
-                          ),
-                          const SizedBox(width: 15),
-                        ],
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-            Row(
-              children: [
-                const SizedBox(width: _horizontalPadding),
-                Flexible(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 10),
-                    child: Text(t.sendTab.nearbyDevices, style: Theme.of(context).textTheme.titleMedium),
-                  ),
-                ),
-                const SizedBox(width: 10),
-                _ScanButton(
-                  ips: vm.localIps,
-                ),
+            CutefishPageHeader(
+              title: t.sendTab.title,
+              subtitle: vm.selectedFiles.isEmpty
+                  ? t.sendTab.nearbyDevices
+                  : '${t.sendTab.selection.files(files: vm.selectedFiles.length)} · $totalSize',
+              actions: [
+                _ScanButton(ips: vm.localIps),
                 Tooltip(
                   message: t.sendTab.manualSending,
                   child: CustomIconButton(
@@ -192,7 +72,7 @@ class SendTab extends StatelessWidget {
                   message: t.dialogs.favoriteDialog.title,
                   child: CustomIconButton(
                     onPressed: () async => await vm.onTapFavorite(context),
-                    child: const Icon(Icons.favorite),
+                    child: const Icon(Icons.favorite_border),
                   ),
                 ),
                 _SendModeButton(
@@ -200,73 +80,199 @@ class SendTab extends StatelessWidget {
                 ),
               ],
             ),
-            if (vm.nearbyDevices.isEmpty)
-              const Padding(
-                padding: EdgeInsets.only(bottom: 10, left: _horizontalPadding, right: _horizontalPadding),
-                child: Opacity(
-                  opacity: 0.3,
-                  child: DevicePlaceholderListTile(),
-                ),
-              ),
-            ...vm.nearbyDevices.map((device) {
-              final favoriteEntry = vm.favoriteDevices.findDevice(device);
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 10, left: _horizontalPadding, right: _horizontalPadding),
-                child: Hero(
-                  tag: 'device-${device.ip}',
-                  child: vm.sendMode == SendMode.multiple
-                      ? _MultiSendDeviceListTile(
-                          device: device,
-                          isFavorite: favoriteEntry != null,
-                          nameOverride: favoriteEntry?.alias,
-                          vm: vm,
-                        )
-                      : DeviceListTile(
-                          device: device,
-                          isFavorite: favoriteEntry != null,
-                          nameOverride: favoriteEntry?.alias,
-                          onDetailsTap: () async => await context.push(() => DeviceDetailsPage(device: device)),
-                          onTap: () async => await vm.onTapDevice(context, device),
-                        ),
-                ),
-              );
-            }),
-            const SizedBox(height: 10),
-            Center(
-              child: TextButton(
-                onPressed: () async {
-                  await context.push(() => const TroubleshootPage());
-                },
-                child: Text(t.troubleshootPage.title),
-              ),
-            ),
-            const SizedBox(height: 20),
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: _horizontalPadding),
-              child: Consumer(
-                builder: (context, ref) {
-                  final animations = ref.watch(animationProvider);
-                  return OpacitySlideshow(
-                    durationMillis: 6000,
-                    running: animations,
-                    children: [
-                      Text(
-                        t.sendTab.help,
-                        style: const TextStyle(color: Colors.grey),
-                        textAlign: TextAlign.center,
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.fromLTRB(24, 8, 24, 24),
+                children: [
+                  Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 720),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          if (vm.selectedFiles.isEmpty) ...[
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 8),
+                              child: Text(
+                                t.sendTab.selection.title,
+                                style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: palette.disabledText),
+                              ),
+                            ),
+                            Wrap(
+                              spacing: 10,
+                              runSpacing: 10,
+                              children: pickerOptions.map((option) {
+                                return BigButton(
+                                  icon: option.icon,
+                                  label: option.label,
+                                  filled: false,
+                                  width: buttonWidth,
+                                  onTap: () async => ref.global.dispatchAsync(
+                                    PickFileAction(
+                                      option: option,
+                                      context: context,
+                                    ),
+                                  ),
+                                );
+                              }).toList(),
+                            ),
+                          ] else ...[
+                            CutefishCard(
+                              padding: const EdgeInsets.fromLTRB(16, 12, 12, 14),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                          children: [
+                                            Text(
+                                              t.sendTab.selection.files(files: vm.selectedFiles.length),
+                                              style: Theme.of(context).textTheme.titleMedium,
+                                            ),
+                                            const SizedBox(height: 2),
+                                            Text(
+                                              t.sendTab.selection.size(size: totalSize),
+                                              style: TextStyle(fontSize: 12, color: palette.disabledText),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      CustomIconButton(
+                                        onPressed: () => ref.redux(selectedSendingFilesProvider).dispatch(ClearSelectionAction()),
+                                        child: const Icon(Icons.close),
+                                      ),
+                                    ],
+                                  ),
+                                  const SizedBox(height: 10),
+                                  SizedBox(
+                                    height: defaultThumbnailSize,
+                                    child: ListView.builder(
+                                      scrollDirection: Axis.horizontal,
+                                      itemCount: vm.selectedFiles.length,
+                                      itemBuilder: (context, index) {
+                                        final file = vm.selectedFiles[index];
+                                        return Padding(
+                                          padding: const EdgeInsets.only(right: 8),
+                                          child: SmartFileThumbnail.fromCrossFile(file),
+                                        );
+                                      },
+                                    ),
+                                  ),
+                                  const SizedBox(height: 12),
+                                  Row(
+                                    mainAxisAlignment: MainAxisAlignment.end,
+                                    children: [
+                                      CutefishPillButton(
+                                        label: t.general.edit,
+                                        onTap: () async {
+                                          await context.push(() => const SelectedFilesPage());
+                                        },
+                                      ),
+                                      const SizedBox(width: 8),
+                                      CutefishPillButton(
+                                        label: t.general.add,
+                                        icon: Icons.add,
+                                        prominent: true,
+                                        onTap: () async {
+                                          if (pickerOptions.length == 1) {
+                                            await ref.global.dispatchAsync(
+                                              PickFileAction(
+                                                option: pickerOptions.first,
+                                                context: context,
+                                              ),
+                                            );
+                                            return;
+                                          }
+                                          await AddFileDialog.open(
+                                            context: context,
+                                            options: pickerOptions,
+                                          );
+                                        },
+                                      ),
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ],
+                          const SizedBox(height: 18),
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: Text(
+                              t.sendTab.nearbyDevices,
+                              style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: palette.disabledText),
+                            ),
+                          ),
+                          if (vm.nearbyDevices.isEmpty)
+                            const Opacity(
+                              opacity: 0.55,
+                              child: DevicePlaceholderListTile(),
+                            ),
+                          ...vm.nearbyDevices.map((device) {
+                            final favoriteEntry = vm.favoriteDevices.findDevice(device);
+                            return Padding(
+                              padding: const EdgeInsets.only(bottom: 8),
+                              child: Hero(
+                                tag: 'device-${device.ip}',
+                                child: vm.sendMode == SendMode.multiple
+                                    ? _MultiSendDeviceListTile(
+                                        device: device,
+                                        isFavorite: favoriteEntry != null,
+                                        nameOverride: favoriteEntry?.alias,
+                                        vm: vm,
+                                      )
+                                    : DeviceListTile(
+                                        device: device,
+                                        isFavorite: favoriteEntry != null,
+                                        nameOverride: favoriteEntry?.alias,
+                                        onDetailsTap: () async => await context.push(() => DeviceDetailsPage(device: device)),
+                                        onTap: () async => await vm.onTapDevice(context, device),
+                                      ),
+                              ),
+                            );
+                          }),
+                          const SizedBox(height: 8),
+                          Center(
+                            child: TextButton(
+                              onPressed: () async {
+                                await context.push(() => const TroubleshootPage());
+                              },
+                              child: Text(t.troubleshootPage.title),
+                            ),
+                          ),
+                          const SizedBox(height: 12),
+                          Consumer(
+                            builder: (context, ref) {
+                              final animations = ref.watch(animationProvider);
+                              return OpacitySlideshow(
+                                durationMillis: 6000,
+                                running: animations,
+                                children: [
+                                  Text(
+                                    t.sendTab.help,
+                                    style: TextStyle(fontSize: 12.5, color: palette.disabledText),
+                                    textAlign: TextAlign.center,
+                                  ),
+                                  if (checkPlatformCanReceiveShareIntent())
+                                    Text(
+                                      t.sendTab.shareIntentInfo,
+                                      style: TextStyle(fontSize: 12.5, color: palette.disabledText),
+                                      textAlign: TextAlign.center,
+                                    ),
+                                ],
+                              );
+                            },
+                          ),
+                        ],
                       ),
-                      if (checkPlatformCanReceiveShareIntent())
-                        Text(
-                          t.sendTab.shareIntentInfo,
-                          style: const TextStyle(color: Colors.grey),
-                          textAlign: TextAlign.center,
-                        ),
-                    ],
-                  );
-                },
+                    ),
+                  ),
+                ],
               ),
             ),
-            const SizedBox(height: 50),
           ],
         );
       },
@@ -292,24 +298,24 @@ class _CircularPopupButton<T> extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return TvFocusRing.around(
-      shape: const StadiumBorder(),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(9999),
-        child: Material(
-          type: MaterialType.transparency,
-          child: DividerTheme(
-            data: DividerThemeData(
-              color: Theme.of(context).brightness == Brightness.light ? Colors.teal.shade100 : Colors.grey.shade700,
-            ),
-            child: PopupMenuButton(
-              offset: const Offset(0, 40),
-              onSelected: onSelected,
-              tooltip: tooltip,
-              itemBuilder: itemBuilder,
-              child: child,
-            ),
-          ),
+    final palette = CutefishPalette.of(context);
+    return PopupMenuButton<T>(
+      offset: const Offset(0, 38),
+      onSelected: onSelected,
+      tooltip: tooltip,
+      itemBuilder: itemBuilder,
+      color: palette.secondBackground,
+      child: Container(
+        width: 30,
+        height: 30,
+        decoration: BoxDecoration(
+          color: palette.text.withValues(alpha: 0.0756),
+          borderRadius: BorderRadius.circular(9),
+        ),
+        alignment: Alignment.center,
+        child: IconTheme(
+          data: IconThemeData(color: palette.text, size: 18),
+          child: child,
         ),
       ),
     );
@@ -378,10 +384,7 @@ class _ScanButton extends StatelessWidget {
         duration: const Duration(seconds: 2),
         spinning: spinning,
         reverse: true,
-        child: Padding(
-          padding: const EdgeInsets.all(8),
-          child: Icon(Icons.sync, color: iconColor),
-        ),
+        child: Icon(Icons.sync, color: iconColor),
       ),
     );
   }
@@ -508,10 +511,7 @@ class _SendModeButton extends StatelessWidget {
           ),
         ),
       ],
-      child: const Padding(
-        padding: EdgeInsets.all(8),
-        child: Icon(Icons.settings),
-      ),
+      child: const Icon(Icons.tune),
     );
   }
 }
