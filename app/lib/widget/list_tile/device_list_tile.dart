@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:localsend_app/config/theme.dart';
 import 'package:localsend_app/util/device_type_ext.dart';
 import 'package:localsend_app/widget/custom_progress_bar.dart';
+import 'package:localsend_app/widget/cutefish.dart';
 import 'package:localsend_app/widget/device_bage.dart';
 import 'package:localsend_app/widget/list_tile/custom_list_tile.dart';
 import 'package:localsend_isolates/model/device.dart';
@@ -30,31 +32,46 @@ class DeviceListTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final badgeColor = Color.lerp(Theme.of(context).colorScheme.secondaryContainer, Colors.white, 0.3)!;
+    final palette = CutefishPalette.of(context);
+    final badgeColor = palette.alternateBackground;
+    final badgeText = palette.disabledText;
     return CustomListTile(
-      icon: Icon(device.deviceType.icon, size: 46),
+      icon: CutefishIconTile(
+        size: 40,
+        child: Icon(device.deviceType.icon, size: 22, color: palette.text.withValues(alpha: 0.72)),
+      ),
       title: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(nameOverride ?? device.alias, style: const TextStyle(fontSize: 20)),
+          Flexible(
+            child: Text(
+              nameOverride ?? device.alias,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600, color: palette.text),
+            ),
+          ),
           if (isFavorite) ...[
             const SizedBox(width: 5),
-            Icon(Icons.check_circle, size: 16),
+            Icon(Icons.favorite, size: 13, color: palette.highlight),
           ],
         ],
       ),
       trailing: onDetailsTap != null
           ? IconButton(
               icon: const Icon(Icons.info_outline),
+              iconSize: 17,
+              visualDensity: VisualDensity.compact,
               onPressed: onDetailsTap,
             )
           : null,
       subTitle: Wrap(
-        runSpacing: 10,
-        spacing: 10,
+        runSpacing: 5,
+        spacing: 6,
+        crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           if (info != null)
-            Text(info!, style: const TextStyle(color: Colors.grey))
+            Text(info!, style: TextStyle(color: palette.disabledText, fontSize: 12.5))
           else if (progress != null)
             Padding(
               padding: const EdgeInsets.symmetric(vertical: 5),
@@ -64,19 +81,19 @@ class DeviceListTile extends StatelessWidget {
             if (device.ip != null)
               DeviceBadge(
                 backgroundColor: badgeColor,
-                foregroundColor: Theme.of(context).colorScheme.onSecondaryContainer,
+                foregroundColor: badgeText,
                 label: device.https ? 'HTTPS' : 'HTTP',
               )
             else
               DeviceBadge(
                 backgroundColor: badgeColor,
-                foregroundColor: Theme.of(context).colorScheme.onSecondaryContainer,
+                foregroundColor: badgeText,
                 label: 'WebRTC',
               ),
             if (device.deviceModel != null)
               DeviceBadge(
                 backgroundColor: badgeColor,
-                foregroundColor: Theme.of(context).colorScheme.onSecondaryContainer,
+                foregroundColor: badgeText,
                 label: device.deviceModel!,
               ),
           ],

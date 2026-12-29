@@ -3,8 +3,9 @@ import 'package:localsend_app/gen/assets.gen.dart';
 
 class LocalSendLogo extends StatelessWidget {
   final bool withText;
+  final double size;
 
-  const LocalSendLogo({required this.withText});
+  const LocalSendLogo({required this.withText, this.size = 200});
 
   @override
   Widget build(BuildContext context) {
@@ -14,8 +15,8 @@ class LocalSendLogo extends StatelessWidget {
         BlendMode.srcATop,
       ),
       child: Assets.img.logo512.image(
-        width: 200,
-        height: 200,
+        width: size,
+        height: size,
       ),
     );
 
@@ -23,9 +24,9 @@ class LocalSendLogo extends StatelessWidget {
       return Column(
         children: [
           logo,
-          const Text(
+          Text(
             'LocalSend',
-            style: TextStyle(fontSize: 36, fontWeight: FontWeight.bold),
+            style: TextStyle(fontSize: size * 0.18, fontWeight: FontWeight.bold),
             textAlign: TextAlign.center,
           ),
         ],

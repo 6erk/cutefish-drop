@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:localsend_app/gen/assets.gen.dart';
 import 'package:localsend_app/gen/strings.g.dart';
 import 'package:localsend_app/provider/animation_provider.dart';
+import 'package:localsend_app/util/native/cutefish_window.dart';
 import 'package:localsend_app/util/native/platform_check.dart';
 import 'package:logging/logging.dart';
 import 'package:path/path.dart' as p;
@@ -86,7 +87,16 @@ Future<void> hideToTray() async {
 
 Future<void> showFromTray() async {
   await windowManager.show();
+  if (checkPlatform([TargetPlatform.linux])) {
+    // On Wayland show() does not lift a minimized window; restore deiconifies it.
+    await windowManager.restore();
+  }
   await windowManager.focus();
+  if (checkPlatform([TargetPlatform.linux])) {
+    // Wayland gives an app no way to raise its own window; on Cutefish the
+    // compositor can, so ask it.
+    await activateCutefishWindow();
+  }
   if (checkPlatform([TargetPlatform.macOS])) {
     // This will crash on Windows
     // https://github.com/localsend/localsend/issues/32

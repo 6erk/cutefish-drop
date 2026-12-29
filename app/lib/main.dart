@@ -59,6 +59,13 @@ class LocalSendApp extends StatelessWidget {
     );
     final dynamicColors = ref.watch(dynamicColorsProvider);
     final isTv = ref.watch(tvProvider);
+    // Follow the desktop's own light / dark switch and accent when the
+    // brightness setting is System.
+    final cutefishSystem = CutefishSystemConfig.refresh();
+    final platformDark = WidgetsBinding.instance.platformDispatcher.platformBrightness == Brightness.dark;
+    final effectiveThemeMode = themeMode == ThemeMode.system
+        ? ((cutefishSystem.darkMode ?? platformDark) ? ThemeMode.dark : ThemeMode.light)
+        : themeMode;
     return TrayWatcher(
       child: WindowWatcher(
         child: LifeCycleWatcher(
@@ -94,7 +101,7 @@ class LocalSendApp extends StatelessWidget {
               debugShowCheckedModeBanner: false,
               theme: getTheme(colorMode, customColor, Brightness.light, dynamicColors, isTv: isTv),
               darkTheme: getTheme(colorMode, customColor, Brightness.dark, dynamicColors, isTv: isTv),
-              themeMode: colorMode == ColorMode.oled ? ThemeMode.dark : themeMode,
+              themeMode: colorMode == ColorMode.oled ? ThemeMode.dark : effectiveThemeMode,
               builder: (context, child) => WindowBrightnessWatcher(child: TvTextFieldShortcuts(child: child!)),
               navigatorKey: context.read(navigationProvider).key,
               home: RouterinoHome(

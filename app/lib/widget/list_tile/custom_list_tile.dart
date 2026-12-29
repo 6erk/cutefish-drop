@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:localsend_app/config/theme.dart';
 import 'package:localsend_app/widget/tv_focus_ring.dart';
 
+/// A device row: a white card with the desktop's 12 corner radius, the mark
+/// on the left, the name and its quiet second line, and the tools at the end.
 class CustomListTile extends StatelessWidget {
   final Widget? icon;
   final Widget title;
@@ -15,21 +17,21 @@ class CustomListTile extends StatelessWidget {
     required this.title,
     required this.subTitle,
     this.trailing,
-    this.padding = const EdgeInsets.all(15),
+    this.padding = const EdgeInsets.symmetric(horizontal: 14, vertical: 11),
     this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
-    const borderRadius = BorderRadius.all(Radius.circular(10));
-    const shape = RoundedRectangleBorder(borderRadius: borderRadius);
-    return Card(
-      margin: EdgeInsets.zero,
+    final palette = CutefishPalette.of(context);
+    final shape = RoundedRectangleBorder(borderRadius: BorderRadius.circular(CutefishMetrics.bigRadius));
+    return Material(
+      color: palette.secondBackground,
       shape: shape,
-      color: Theme.of(context).colorScheme.secondaryContainerIfDark,
+      clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
-        borderRadius: borderRadius,
+        hoverColor: palette.rowHovered,
         child: TvFocusRing(
           shape: shape,
           child: Padding(
@@ -38,7 +40,7 @@ class CustomListTile extends StatelessWidget {
               children: [
                 if (icon != null) ...[
                   icon!,
-                  const SizedBox(width: 15),
+                  const SizedBox(width: 12),
                 ],
                 Expanded(
                   child: Column(
@@ -46,9 +48,11 @@ class CustomListTile extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       FittedBox(
+                        fit: BoxFit.scaleDown,
+                        alignment: Alignment.centerLeft,
                         child: title,
                       ),
-                      const SizedBox(height: 5),
+                      const SizedBox(height: 3),
                       subTitle,
                     ],
                   ),
