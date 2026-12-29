@@ -9,11 +9,13 @@ import 'package:localsend_app/pages/home_page_controller.dart';
 import 'package:localsend_app/pages/tabs/receive_tab.dart';
 import 'package:localsend_app/pages/tabs/send_tab.dart';
 import 'package:localsend_app/pages/tabs/settings_tab.dart';
+import 'package:localsend_app/provider/network/server/server_provider.dart';
 import 'package:localsend_app/provider/selection/selected_sending_files_provider.dart';
-import 'package:localsend_app/provider/tv_provider.dart';
+import 'package:localsend_app/provider/settings_provider.dart';
 import 'package:localsend_app/util/native/cross_file_converters.dart';
+import 'package:localsend_app/util/native/platform_check.dart';
+import 'package:localsend_app/widget/cutefish.dart';
 import 'package:localsend_app/widget/responsive_builder.dart';
-import 'package:localsend_app/widget/tv_focus_ring.dart';
 import 'package:localsend_app/widget/tv_side_menu_focus.dart';
 import 'package:refena_flutter/refena_flutter.dart';
 
@@ -73,6 +75,7 @@ class _HomePageState extends State<HomePage> with Refena {
   Widget build(BuildContext context) {
     Translations.of(context); // rebuild on locale change
     final vm = context.watch(homePageControllerProvider);
+    final palette = CutefishPalette.of(context);
 
     return DropTarget(
       onDragEntered: (_) {
@@ -108,39 +111,25 @@ class _HomePageState extends State<HomePage> with Refena {
       },
       child: ResponsiveBuilder(
         builder: (sizingInformation) {
+          // Cutefish is a desktop: keep the sidebar in a narrow or half-tiled
+          // window, and use the bottom bar only on handheld platforms.
+          final sidebar = checkPlatformIsDesktop() || !sizingInformation.isMobile;
           return Scaffold(
             body: TvSideMenuFocus(
               selectedIndex: vm.currentTab.index,
-              menu: sizingInformation.isMobile
-                  ? null
-                  : NavigationRail(
+              menu: sidebar
+                  ? CutefishSidebar(
+                      title: t.appName,
                       selectedIndex: vm.currentTab.index,
                       onDestinationSelected: (index) => vm.changeTab(HomeTab.values[index]),
-                      extended: sizingInformation.isDesktop,
-                      backgroundColor: Theme.of(context).cardColorWithElevation,
-                      leading: sizingInformation.isDesktop
-                          ? const Column(
-                              children: [
-                                SizedBox(height: 20),
-                                Text(
-                                  'LocalSend',
-                                  style: TextStyle(fontSize: 32, fontWeight: FontWeight.bold),
-                                  textAlign: TextAlign.center,
-                                ),
-                                SizedBox(height: 20),
-                              ],
-                            )
-                          : null,
-                      destinations: HomeTab.values.map((tab) {
-                        return NavigationRailDestination(
-                          // The initial tab, not the current one: the tab is only set after the first frame.
-                          icon: _RailIcon(icon: tab.icon, autofocus: tab == widget.initialTab),
-                          label: Text(tab.label),
-                        );
-                      }).toList(),
-                    ),
+                      destinations: [
+                        for (final tab in HomeTab.values) CutefishDestination(label: tab.label, icon: tab.icon),
+                      ],
+                      footer: const _SidebarFooter(),
+                    )
+                  : null,
               page: SafeArea(
-                left: sizingInformation.isMobile,
+                left: !sidebar,
                 child: Stack(
                   children: [
                     PageView(
@@ -155,31 +144,33 @@ class _HomePageState extends State<HomePage> with Refena {
                     if (_dragAndDropIndicator)
                       Container(
                         width: double.infinity,
-                        decoration: BoxDecoration(
-                          color: Theme.of(context).scaffoldBackgroundColor,
-                        ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            const Icon(Icons.file_download, size: 128),
-                            const SizedBox(height: 30),
-                            Text(t.sendTab.placeItems, style: Theme.of(context).textTheme.titleLarge),
-                          ],
+                        color: palette.background.withValues(alpha: 0.94),
+                        alignment: Alignment.center,
+                        child: CutefishCard(
+                          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 28),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              CutefishIconTile(icon: Icons.file_download_outlined, size: 56, foreground: palette.highlight),
+                              const SizedBox(height: 16),
+                              Text(t.sendTab.placeItems, style: Theme.of(context).textTheme.titleLarge),
+                            ],
+                          ),
                         ),
                       ),
                   ],
                 ),
               ),
             ),
-            bottomNavigationBar: sizingInformation.isMobile
-                ? NavigationBar(
+            bottomNavigationBar: sidebar
+                ? null
+                : NavigationBar(
                     selectedIndex: vm.currentTab.index,
                     onDestinationSelected: (index) => vm.changeTab(HomeTab.values[index]),
                     destinations: HomeTab.values.map((tab) {
                       return NavigationDestination(icon: Icon(tab.icon), label: tab.label);
                     }).toList(),
-                  )
-                : null,
+                  ),
           );
         },
       ),
@@ -187,42 +178,39 @@ class _HomePageState extends State<HomePage> with Refena {
   }
 }
 
-/// [NavigationRail] has no focus style, so on TV the icon draws the ring around the indicator it is centered in.
-class _RailIcon extends StatefulWidget {
-  final IconData icon;
-
-  /// On TV, focuses this item when the page opens with nothing focused, so that the first key press starts from the menu.
-  /// Otherwise the first Down goes to the topmost control, such as the History button of the Receive tab.
-  final bool autofocus;
-
-  const _RailIcon({required this.icon, required this.autofocus});
-
-  @override
-  State<_RailIcon> createState() => _RailIconState();
-}
-
-class _RailIconState extends State<_RailIcon> {
-  bool _didAutofocus = false;
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    if (widget.autofocus && !_didAutofocus && context.ref.read(tvProvider)) {
-      _didAutofocus = true;
-      // The destination's ink well owns the focus node; like Focus.autofocus, this only applies if nothing else has focus.
-      FocusScope.of(context).autofocus(Focus.of(context));
-    }
-  }
+/// The alias and whether other devices can see this one, at the foot of the
+/// sidebar.
+class _SidebarFooter extends StatelessWidget {
+  const _SidebarFooter();
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      // The size of the Material 3 rail indicator, which is laid out the same size around the icon anyway.
-      width: 56,
-      height: 32,
-      child: TvFocusRing(
-        shape: const StadiumBorder(),
-        child: Center(child: Icon(widget.icon)),
+    final palette = CutefishPalette.of(context);
+    final alias = context.watch(settingsProvider.select((s) => s.alias));
+    final serverState = context.watch(serverProvider);
+    final online = serverState != null;
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(8, 0, 8, 4),
+      child: Row(
+        children: [
+          Container(
+            width: 7,
+            height: 7,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: online ? const Color(0xFF35BF56) : palette.disabledText.withValues(alpha: 0.6),
+            ),
+          ),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(
+              serverState?.alias ?? alias,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(fontSize: 12, color: palette.disabledText),
+            ),
+          ),
+        ],
       ),
     );
   }
