@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:collection/collection.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:localsend_app/gen/strings.g.dart';
 import 'package:localsend_app/model/state/server/receive_session_state.dart';
 import 'package:localsend_app/model/state/server/receiving_file.dart';
 import 'package:localsend_app/pages/home_page.dart';
@@ -21,6 +22,7 @@ import 'package:localsend_app/provider/receive_history_provider.dart';
 import 'package:localsend_app/provider/security_provider.dart';
 import 'package:localsend_app/provider/selection/selected_receiving_files_provider.dart';
 import 'package:localsend_app/provider/settings_provider.dart';
+import 'package:localsend_app/util/native/cutefish_notification.dart';
 import 'package:localsend_app/util/native/directories.dart';
 import 'package:localsend_app/util/native/platform_check.dart';
 import 'package:localsend_app/util/native/tray_helper.dart';
@@ -50,6 +52,11 @@ class ReceiveController {
 
   ReceiveController(this.server);
 
+  /// The banner on the desktop while a request waits for the user, shown only
+  /// when the window is not in front of them (another workspace, hidden or
+  /// minimized).
+  CutefishNotification? _incomingNotification;
+
   /// A device registered itself on this server.
   Future<void> onRegister(HttpServerRegisterEvent event) async {
     if (event.info.fingerprint == server.ref.read(securityProvider).certificateHash) {
@@ -60,7 +67,7 @@ class ReceiveController {
     // Feed the device into the discovery store; it comes back (and is
     // registered) via the [StartDiscoveryListener] stream.
     server.ref.redux(parentIsolateProvider).dispatch(IsolateDiscoveryObserveInboundAction(device: event.info.toDevice(event.ip, withChannel: true)));
-    server.ref.notifier(discoveryLoggerProvider).addLog('[DISCOVER/TCP] Received "/register" HTTP request: ${event.info.alias} (${event.ip})');
+    server.ref.notifier(discoveryLoggerProvider).addLog('[DISCOVER/TCP] Received \"/register\" HTTP request: ${event.info.alias} (${event.ip})');
   }
 
   /// A sender requests to upload files.
@@ -157,8 +164,15 @@ class ReceiveController {
       return;
     }
 
-    if (checkPlatformHasTray() && (await windowManager.isMinimized() || !(await windowManager.isVisible()) || !(await windowManager.isFocused()))) {
-      await showFromTray();
+    // The request arrives while the user is somewhere else: another
+    // workspace, another window, or the app is hidden or minimized.
+    var away = false;
+    if (checkPlatformHasTray()) {
+      try {
+        away = await windowManager.isMinimized() || !(await windowManager.isVisible()) || !(await windowManager.isFocused());
+      } catch (e) {
+        _logger.warning('Could not read the window state', e);
+      }
     }
 
     final message = server.getState().session?.message;
@@ -193,32 +207,7 @@ class ReceiveController {
         files: session?.files.values.map((f) => f.file).toList() ?? [],
         message: message,
         onAccept: () async {
-          if (message != null) {
-            // accept nothing
-            await ref.notifier(serverProvider).acceptFileRequest({});
-            return;
-          }
-
-          final sessionId = ref.read(serverProvider)?.session?.sessionId;
-          if (sessionId == null) {
-            return;
-          }
-
-          final selectedFiles = ref.read(selectedReceivingFilesProvider);
-
-          // Push before accepting: the permission request in [acceptFileRequest] may block for a while.
-          unawaited(
-            Routerino.context.pushAndRemoveUntilImmediately(
-              removeUntil: ReceivePage,
-              builder: () => ProgressPage(
-                showAppBar: false,
-                closeSessionOnClose: true,
-                sessionId: sessionId,
-              ),
-            ),
-          );
-
-          await ref.notifier(serverProvider).acceptFileRequest(selectedFiles);
+          await acceptCurrentSession();
         },
         onDecline: () {
           ref.notifier(serverProvider).declineFileRequest();
@@ -233,6 +222,142 @@ class ReceiveController {
 
     // ignore: use_build_context_synchronously, unawaited_futures
     Routerino.context.push(() => ReceivePage(receiveProvider));
+
+    if (away) {
+      // On Cutefish the request waits as a desktop banner with Accept and
+      // Decline, so the user is not pulled out of what they are doing. Only
+      // when no notification server answers, bring the window up as before.
+      final shown = await _showIncomingNotification();
+      if (!shown) {
+        await showFromTray();
+      }
+    }
+  }
+
+  /// Posts the waiting request as a desktop notification with Accept and
+  /// Decline buttons. Returns whether the desktop showed it.
+  Future<bool> _showIncomingNotification() async {
+    final session = server.getStateOrNull()?.session;
+    if (session == null || session.status != SessionStatus.waiting) {
+      return false;
+    }
+
+    final alias = session.senderAlias;
+    final message = session.message;
+    final String summary;
+    final String body;
+    if (message != null) {
+      summary = '$alias ${t.receivePage.subTitleMessage}';
+      final flat = message.replaceAll(RegExp(r'\s+'), ' ').trim();
+      body = flat.length > 140 ? '${flat.substring(0, 140)}…' : flat;
+    } else {
+      summary = '$alias ${t.receivePage.subTitle(n: session.files.length)}';
+      final names = session.files.values.map((file) => file.file.fileName).toList();
+      final head = names.take(3).join(', ');
+      body = names.length > 3 ? '$head  +${names.length - 3}' : head;
+    }
+
+    CutefishNotification? created;
+    final notification = await CutefishNotification.show(
+      summary: summary,
+      body: body,
+      acceptLabel: t.general.accept,
+      declineLabel: t.general.decline,
+      onAction: (action) {
+        switch (action) {
+          case 'accept':
+            unawaited(acceptCurrentSession(reveal: true));
+          case 'decline':
+            unawaited(declineFromNotification());
+          case 'default':
+            unawaited(showFromTray());
+        }
+      },
+      onClosed: () {
+        // The banner was dismissed or expired without a button: forget it,
+        // the request stays open on the request page.
+        if (identical(_incomingNotification, created)) {
+          _incomingNotification = null;
+        }
+      },
+    );
+    if (notification == null || notification.isClosed) {
+      return false;
+    }
+    created = notification;
+    _incomingNotification = notification;
+    final current = server.getStateOrNull()?.session;
+    if (current == null || current.sessionId != session.sessionId || current.status != SessionStatus.waiting) {
+      _dismissIncomingNotification();
+    }
+    return true;
+  }
+
+  void _dismissIncomingNotification() {
+    final notification = _incomingNotification;
+    _incomingNotification = null;
+    if (notification != null) {
+      unawaited(notification.close());
+    }
+  }
+
+  /// Accepts the waiting request with the files the user has selected (all of
+  /// them at first, as the request page starts), from the request page or
+  /// from the desktop banner.
+  Future<void> acceptCurrentSession({bool reveal = false}) async {
+    final session = server.getStateOrNull()?.session;
+    if (session == null || session.status != SessionStatus.waiting) {
+      return;
+    }
+    _dismissIncomingNotification();
+    if (reveal) {
+      try {
+        await showFromTray();
+      } catch (e) {
+        _logger.warning('Failed to show the window', e);
+      }
+    }
+    if (session.message != null) {
+      // accept nothing
+      await acceptFileRequest({});
+      if (reveal) {
+        // No progress page follows a message. Do not leave the empty request
+        // page on the stack for when the window is opened later.
+        // ignore: use_build_context_synchronously
+        unawaited(Routerino.context.pushRootImmediately(() => const HomePage(initialTab: HomeTab.receive, appStart: false)));
+      }
+      return;
+    }
+
+    final sessionId = session.sessionId;
+    final selectedFiles = server.ref.read(selectedReceivingFilesProvider);
+
+    // Push before accepting: the permission request in [acceptFileRequest] may block for a while.
+    unawaited(
+      // ignore: use_build_context_synchronously
+      Routerino.context.pushAndRemoveUntilImmediately(
+        removeUntil: ReceivePage,
+        builder: () => ProgressPage(
+          showAppBar: false,
+          closeSessionOnClose: true,
+          sessionId: sessionId,
+        ),
+      ),
+    );
+
+    await acceptFileRequest(selectedFiles);
+  }
+
+  /// Declines the waiting request from the desktop banner and returns the
+  /// window to its home page.
+  Future<void> declineFromNotification() async {
+    final session = server.getStateOrNull()?.session;
+    if (session == null || session.status != SessionStatus.waiting) {
+      return;
+    }
+    declineFileRequest();
+    _logger.info('Request declined from the desktop notification');
+    unawaited(Routerino.context.pushRootImmediately(() => const HomePage(initialTab: HomeTab.receive, appStart: false)));
   }
 
   /// An accepted file started being uploaded.
@@ -459,6 +584,7 @@ class ReceiveController {
         // Already handled when the last file finished.
         break;
       case SessionEndReasonV2.cancelled:
+        _dismissIncomingNotification();
         _cancelBySender(server);
     }
   }
@@ -470,6 +596,7 @@ class ReceiveController {
       return;
     }
 
+    _dismissIncomingNotification();
     _cancelBySender(server);
   }
 
@@ -682,6 +809,7 @@ class ReceiveController {
       return;
     }
 
+    _dismissIncomingNotification();
     TransferNotification.stop(sessionId);
 
     server.setState(
