@@ -40,7 +40,7 @@ class TranslationsKm extends Translations with BaseTranslations<AppLocale, Trans
 
   // Translations
   @override
-  String get appName => 'LocalSend';
+  String get appName => 'Drop';
   @override
   late final _Translations$general$km general = _Translations$general$km._(_root);
   @override
@@ -497,7 +497,7 @@ class _Translations$webSharePage$km extends Translations$webSharePage$en {
   @override
   String pinHint({required Object pin}) => 'លេខកូដគឺ "${pin}"';
   @override
-  String get encryptionHint => 'LocalSend ប្រើវិញ្ញាបនបត្រដែលចុះហត្ថលេខាដោយខ្លួនឯង។ អ្នកត្រូវទទួលយកវានៅក្នុងកម្មវិធី​ browser ។';
+  String get encryptionHint => 'Drop ប្រើវិញ្ញាបនបត្រដែលចុះហត្ថលេខាដោយខ្លួនឯង។ អ្នកត្រូវទទួលយកវានៅក្នុងកម្មវិធី​ browser ។';
   @override
   String pendingRequests({required Object n}) => 'សំណើដែលកំពុងរង់ចាំ: ${n}';
 }
@@ -521,7 +521,7 @@ class _Translations$aboutPage$km extends Translations$aboutPage$en {
 
   // Translations
   @override
-  String get title => 'អំពី LocalSend';
+  String get title => 'អំពី Drop';
   @override
   List<String> get description => [
     'LocalSend គឺជាកម្មវិធីដែលប្រើដោយឥតគិតថ្លៃ និងបើកចំហនូវប្រភពកូដ ដែលអនុញ្ញាតឱ្យអ្នកអាចចែករំលែកឯកសារ និងសារដោយសុវត្ថិភាពជាមួយនឹងឧបករណ៍ដែលនៅជិតៗដែលនៅលើបណ្តាញមូលដ្ឋានរួមគ្នាដោយមិនចាំបាច់ភ្ជាប់អ៊ីនធឺណិត។',
@@ -747,7 +747,7 @@ class _Translations$tray$km extends Translations$tray$en {
   @override
   String get open => _root.general.open;
   @override
-  String get close => 'ចាកចេញពីកម្មវិធី LocalSend';
+  String get close => 'ចាកចេញពីកម្មវិធី Drop';
   @override
   String get closeWindows => 'ចាកចេញ';
 }
@@ -962,7 +962,7 @@ class _Translations$settingsTab$general$km extends Translations$settingsTab$gene
   @override
   String get launchMinimized => 'ចាប់ផ្តើមដោយស្វ័យប្រវត្តិ: ការចាប់ផ្តើមត្រូវបានលាក់';
   @override
-  String get showInContextMenu => 'បង្ហាញ LocalSend in នៅលើរបារម៉ឺនុយ';
+  String get showInContextMenu => 'បង្ហាញ Drop in នៅលើរបារម៉ឺនុយ';
   @override
   String get softwareRendering => 'ការបង្ហាញតាមសូហ្វវែរ';
   @override

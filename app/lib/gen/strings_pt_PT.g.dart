@@ -40,7 +40,7 @@ class TranslationsPtPt extends Translations with BaseTranslations<AppLocale, Tra
 
   // Translations
   @override
-  String get appName => 'LocalSend';
+  String get appName => 'Drop';
   @override
   late final Translations$general$pt_PT general = Translations$general$pt_PT.internal(_root);
   @override
@@ -497,7 +497,7 @@ class Translations$webSharePage$pt_PT extends Translations$webSharePage$en {
   @override
   String pinHint({required Object pin}) => 'O PIN é "${pin}"';
   @override
-  String get encryptionHint => 'O LocalSend utiliza um certificado assinado automaticamente. Precisa de aceitá-lo no navegador.';
+  String get encryptionHint => 'O Drop utiliza um certificado assinado automaticamente. Precisa de aceitá-lo no navegador.';
   @override
   String pendingRequests({required Object n}) => 'Pedidos pendentes: ${n}';
 }
@@ -521,7 +521,7 @@ class Translations$aboutPage$pt_PT extends Translations$aboutPage$en {
 
   // Translations
   @override
-  String get title => 'Acerca do LocalSend';
+  String get title => 'Acerca do Drop';
   @override
   List<String> get description => [
     'O LocalSend é uma aplicação gratuita e de código aberto que permite partilhar ficheiros e mensagens de forma segura com dispositivos próximos através da sua rede local, sem a necessidade de uma ligação à Internet.',
@@ -754,7 +754,7 @@ class Translations$tray$pt_PT extends Translations$tray$en {
   @override
   String get open => _root.general.open;
   @override
-  String get close => 'Fechar o LocalSend';
+  String get close => 'Fechar o Drop';
   @override
   String get closeWindows => 'Sair';
 }
@@ -970,7 +970,7 @@ class Translations$settingsTab$general$pt_PT extends Translations$settingsTab$ge
   @override
   String get launchMinimized => 'Início automático: Abrir minimizado';
   @override
-  String get showInContextMenu => 'Mostrar LocalSend no menu de contexto';
+  String get showInContextMenu => 'Mostrar Drop no menu de contexto';
   @override
   String get softwareRendering => 'Renderização por software';
   @override

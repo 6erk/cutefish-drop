@@ -40,7 +40,7 @@ class TranslationsSi extends Translations with BaseTranslations<AppLocale, Trans
 
   // Translations
   @override
-  String get appName => 'LocalSend';
+  String get appName => 'Drop';
   @override
   late final _Translations$general$si general = _Translations$general$si._(_root);
   @override
@@ -520,7 +520,7 @@ class _Translations$aboutPage$si extends Translations$aboutPage$en {
 
   // Translations
   @override
-  String get title => 'LocalSend පිළිබඳව';
+  String get title => 'Drop පිළිබඳව';
   @override
   List<String> get description => [
     'LocalSend යනු ඔබට අන්තර්ජාල සම්බන්ධතාවයක අවශ්‍යතාවයකින් තොරව, local ජාලයක් තුළ, සමීප උපාංග සමඟ ගොනු සහ පණිවිඩ ආරක්ෂිතව බෙදා ගත හැකි නිදහස්, විවෘත-මූලාශ්‍රය (Free and open-source) ඇප් එකකි.',
@@ -663,7 +663,7 @@ class _Translations$tray$si extends Translations$tray$en {
   @override
   String get open => _root.general.open;
   @override
-  String get close => 'LocalSend වෙතින් ඉවත් වෙන්න';
+  String get close => 'Drop වෙතින් ඉවත් වෙන්න';
   @override
   String get closeWindows => 'පිටවීම';
 }
@@ -878,7 +878,7 @@ class _Translations$settingsTab$general$si extends Translations$settingsTab$gene
   @override
   String get launchMinimized => 'ස්වයංක්‍රීය ආරම්භය: සඟවා ආරම්භ කරන්න';
   @override
-  String get showInContextMenu => 'Context මෙනුව තුළ LocalSend පෙන්වන්න';
+  String get showInContextMenu => 'Context මෙනුව තුළ Drop පෙන්වන්න';
   @override
   String get softwareRendering => 'මෘදුකාංග විදැහුම්කරණය';
   @override

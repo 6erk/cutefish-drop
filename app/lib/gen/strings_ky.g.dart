@@ -40,7 +40,7 @@ class TranslationsKy extends Translations with BaseTranslations<AppLocale, Trans
 
   // Translations
   @override
-  String get appName => 'LocalSend';
+  String get appName => 'Drop';
   @override
   late final _Translations$general$ky general = _Translations$general$ky._(_root);
   @override
@@ -497,7 +497,7 @@ class _Translations$webSharePage$ky extends Translations$webSharePage$en {
   @override
   String pinHint({required Object pin}) => 'PIN-код: "${pin}"';
   @override
-  String get encryptionHint => 'LocalSend өз алдынча кол коюлган сертификатты колдонот. Браузерде аны кабыл алышыңыз керек.';
+  String get encryptionHint => 'Drop өз алдынча кол коюлган сертификатты колдонот. Браузерде аны кабыл алышыңыз керек.';
   @override
   String pendingRequests({required Object n}) => 'Күтүлүп жаткан сурамдар: ${n}';
 }
@@ -521,7 +521,7 @@ class _Translations$aboutPage$ky extends Translations$aboutPage$en {
 
   // Translations
   @override
-  String get title => 'LocalSend жөнүндө';
+  String get title => 'Drop жөнүндө';
   @override
   List<String> get description => [
     'LocalSend — бул интернетке туташпастан, жергиликтүү тармак аркылуу жакын жердеги түзмөктөр менен файлдарды жана билдирүүлөрдү коопсуз бөлүшүүгө мүмкүндүк берген акысыз, ачык булактуу тиркеме.',
@@ -747,7 +747,7 @@ class _Translations$tray$ky extends Translations$tray$en {
   @override
   String get open => _root.general.open;
   @override
-  String get close => 'LocalSend\'ден чыгуу';
+  String get close => 'Drop\'ден чыгуу';
   @override
   String get closeWindows => 'Чыгуу';
 }
@@ -962,7 +962,7 @@ class _Translations$settingsTab$general$ky extends Translations$settingsTab$gene
   @override
   String get launchMinimized => 'Автоматтык ишке киргизүү: жашыруун баштоо';
   @override
-  String get showInContextMenu => 'LocalSend\'ди контексттик менюда көрсөтүү';
+  String get showInContextMenu => 'Drop\'ди контексттик менюда көрсөтүү';
   @override
   String get softwareRendering => 'Программалык рендеринг';
   @override

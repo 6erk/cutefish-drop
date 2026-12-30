@@ -40,7 +40,7 @@ class TranslationsFilPh extends Translations with BaseTranslations<AppLocale, Tr
 
   // Translations
   @override
-  String get appName => 'LocalSend';
+  String get appName => 'Drop';
   @override
   late final _Translations$general$fil_PH general = _Translations$general$fil_PH._(_root);
   @override
@@ -497,7 +497,7 @@ class _Translations$webSharePage$fil_PH extends Translations$webSharePage$en {
   @override
   String pinHint({required Object pin}) => 'Ang Pin ay "${pin}"';
   @override
-  String get encryptionHint => 'Ang LocalSend ay gumagamit ng self-signed certificate. Kailangan mo itong i-accept sa browser.';
+  String get encryptionHint => 'Ang Drop ay gumagamit ng self-signed certificate. Kailangan mo itong i-accept sa browser.';
   @override
   String pendingRequests({required Object n}) => 'Mga naka-pending na request: ${n}';
 }
@@ -521,7 +521,7 @@ class _Translations$aboutPage$fil_PH extends Translations$aboutPage$en {
 
   // Translations
   @override
-  String get title => 'Tungkol sa LocalSend';
+  String get title => 'Tungkol sa Drop';
   @override
   List<String> get description => [
     'Ang LocalSend ay isang libre at open-source na app na nagbibigay-daan sa secure na pagbabahagi ng mga file at mga message sa mga kalapit na device sa iyong local network nang hindi nangangailangan ng koneksyon sa internet.',
@@ -753,7 +753,7 @@ class _Translations$tray$fil_PH extends Translations$tray$en {
   @override
   String get open => _root.general.open;
   @override
-  String get close => 'Isara ang LocalSend';
+  String get close => 'Isara ang Drop';
   @override
   String get closeWindows => 'Isara';
 }
@@ -969,7 +969,7 @@ class _Translations$settingsTab$general$fil_PH extends Translations$settingsTab$
   @override
   String get launchMinimized => 'Autostart: I-start nang nakatago';
   @override
-  String get showInContextMenu => 'Ipakita ang LocalSend sa context menu';
+  String get showInContextMenu => 'Ipakita ang Drop sa context menu';
   @override
   String get softwareRendering => 'Software rendering';
   @override

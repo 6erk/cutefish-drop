@@ -40,7 +40,7 @@ class TranslationsGa extends Translations with BaseTranslations<AppLocale, Trans
 
   // Translations
   @override
-  String get appName => 'LocalSend';
+  String get appName => 'Drop';
   @override
   late final _Translations$general$ga general = _Translations$general$ga._(_root);
   @override
@@ -499,7 +499,7 @@ class _Translations$webSharePage$ga extends Translations$webSharePage$en {
   @override
   String pinHint({required Object pin}) => 'Is é an UAP ná "${pin}"';
   @override
-  String get encryptionHint => 'Úsáideann LocalSend teastas féinshínithe. Ní mór duit glacadh leis i do bhrabhsálaí.';
+  String get encryptionHint => 'Úsáideann Drop teastas féinshínithe. Ní mór duit glacadh leis i do bhrabhsálaí.';
   @override
   String pendingRequests({required Object n}) => 'Iarratais ar feitheamh: ${n}';
 }
@@ -523,7 +523,7 @@ class _Translations$aboutPage$ga extends Translations$aboutPage$en {
 
   // Translations
   @override
-  String get title => 'Maidir le LocalSend';
+  String get title => 'Maidir le Drop';
   @override
   List<String> get description => [
     'Is aip foinse oscailte saor in aisce é LocalSend a ligeann duit comhaid agus teachtaireachtaí a roinnt go slán le gléasanna in aice láimhe thar do líonra áitiúil gan nasc idirlín a bheith ag teastáil.',
@@ -749,7 +749,7 @@ class _Translations$tray$ga extends Translations$tray$en {
   @override
   String get open => _root.general.open;
   @override
-  String get close => 'Scoir LocalSend';
+  String get close => 'Scoir Drop';
   @override
   String get closeWindows => 'Scoir';
 }
@@ -964,7 +964,7 @@ class _Translations$settingsTab$general$ga extends Translations$settingsTab$gene
   @override
   String get launchMinimized => 'Uaththosú: Tosaigh i bhfolach';
   @override
-  String get showInContextMenu => 'Taispeáin LocalSend sa roghchlár comhthéacs';
+  String get showInContextMenu => 'Taispeáin Drop sa roghchlár comhthéacs';
   @override
   String get softwareRendering => 'Rindreáil bogearraí';
   @override

@@ -40,7 +40,7 @@ class TranslationsEl extends Translations with BaseTranslations<AppLocale, Trans
 
   // Translations
   @override
-  String get appName => 'LocalSend';
+  String get appName => 'Drop';
   @override
   late final _Translations$general$el general = _Translations$general$el._(_root);
   @override
@@ -498,7 +498,7 @@ class _Translations$webSharePage$el extends Translations$webSharePage$en {
   @override
   String pinHint({required Object pin}) => 'Το PIN είναι "${pin}"';
   @override
-  String get encryptionHint => 'Το LocalSend χρησιμοποιεί αυτο-υπογεγραμμένο πιστοποιητικό. Χρειάζεται να το αποθεχτείτε στον φυλλομετρητή.';
+  String get encryptionHint => 'Το Drop χρησιμοποιεί αυτο-υπογεγραμμένο πιστοποιητικό. Χρειάζεται να το αποθεχτείτε στον φυλλομετρητή.';
   @override
   String pendingRequests({required Object n}) => 'Αναμονή αιτημάτων: ${n}';
 }
@@ -522,7 +522,7 @@ class _Translations$aboutPage$el extends Translations$aboutPage$en {
 
   // Translations
   @override
-  String get title => 'Σχετικά με το LocalSend';
+  String get title => 'Σχετικά με το Drop';
   @override
   List<String> get description => [
     'Το LocalSend είναι μια δωρεάν εφαρμογή ανοιχτού κώδικα που σας επιτρέπει να μοιράζεστε με ασφάλεια αρχεία και μηνύματα με κοντινές συσκευές μέσω του τοπικού σας δικτύου χωρίς να χρειάζεστε σύνδεση στο διαδίκτυο.',
@@ -748,7 +748,7 @@ class _Translations$tray$el extends Translations$tray$en {
   @override
   String get open => _root.general.open;
   @override
-  String get close => 'Έξοδος από το LocalSend';
+  String get close => 'Έξοδος από το Drop';
   @override
   String get closeWindows => 'Έξοδος';
 }
@@ -963,7 +963,7 @@ class _Translations$settingsTab$general$el extends Translations$settingsTab$gene
   @override
   String get launchMinimized => 'Αυτόματη εκκίνηση: Έναρξη ελαχιστοποιημένο';
   @override
-  String get showInContextMenu => 'Προβολή του LocalSend στο μενού του περιβάλλοντος εργασίας';
+  String get showInContextMenu => 'Προβολή του Drop στο μενού του περιβάλλοντος εργασίας';
   @override
   String get softwareRendering => 'Απόδοση μέσω λογισμικού';
   @override

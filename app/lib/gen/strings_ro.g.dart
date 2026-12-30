@@ -40,7 +40,7 @@ class TranslationsRo extends Translations with BaseTranslations<AppLocale, Trans
 
   // Translations
   @override
-  String get appName => 'LocalSend';
+  String get appName => 'Drop';
   @override
   late final _Translations$general$ro general = _Translations$general$ro._(_root);
   @override
@@ -497,7 +497,7 @@ class _Translations$webSharePage$ro extends Translations$webSharePage$en {
   @override
   String pinHint({required Object pin}) => 'PIN-ul este "${pin}"';
   @override
-  String get encryptionHint => 'LocalSend folosește un certificat auto-semnat. Trebuie să-l accepți în browserul tău.';
+  String get encryptionHint => 'Drop folosește un certificat auto-semnat. Trebuie să-l accepți în browserul tău.';
   @override
   String pendingRequests({required Object n}) => 'Cereri în așteptare: ${n}';
 }
@@ -521,7 +521,7 @@ class _Translations$aboutPage$ro extends Translations$aboutPage$en {
 
   // Translations
   @override
-  String get title => 'Despre LocalSend';
+  String get title => 'Despre Drop';
   @override
   List<String> get description => [
     'LocalSend este o aplicație gratuită și open-source care îți permite să partajezi în siguranță fișiere și mesaje cu dispozitivele din apropiere prin rețeaua ta locală, fără a avea nevoie de o conexiune la internet.',
@@ -744,7 +744,7 @@ class _Translations$tray$ro extends Translations$tray$en {
   @override
   String get open => _root.general.open;
   @override
-  String get close => 'Închide LocalSend';
+  String get close => 'Închide Drop';
   @override
   String get closeWindows => 'Ieșire';
 }
@@ -959,7 +959,7 @@ class _Translations$settingsTab$general$ro extends Translations$settingsTab$gene
   @override
   String get launchMinimized => 'Autopornire: Pornire ascunsă';
   @override
-  String get showInContextMenu => 'Afișează LocalSend în meniul contextual';
+  String get showInContextMenu => 'Afișează Drop în meniul contextual';
   @override
   String get softwareRendering => 'Randare software';
   @override

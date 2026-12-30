@@ -40,7 +40,7 @@ class TranslationsVi extends Translations with BaseTranslations<AppLocale, Trans
 
   // Translations
   @override
-  String get appName => 'LocalSend';
+  String get appName => 'Drop';
   @override
   late final _Translations$general$vi general = _Translations$general$vi._(_root);
   @override
@@ -495,7 +495,7 @@ class _Translations$webSharePage$vi extends Translations$webSharePage$en {
   @override
   String pinHint({required Object pin}) => 'Mã PIN là "${pin}"';
   @override
-  String get encryptionHint => 'LocalSend dùng chứng chỉ tự tạo. Bạn cần chấp thuận trong trình duyệt.';
+  String get encryptionHint => 'Drop dùng chứng chỉ tự tạo. Bạn cần chấp thuận trong trình duyệt.';
   @override
   String pendingRequests({required Object n}) => 'Yêu cầu chờ: ${n}';
 }
@@ -519,7 +519,7 @@ class _Translations$aboutPage$vi extends Translations$aboutPage$en {
 
   // Translations
   @override
-  String get title => 'Thông tin về LocalSend';
+  String get title => 'Thông tin về Drop';
   @override
   List<String> get description => [
     'LocalSend là một phần mềm miễn phí mã nguồn mở, giúp bạn chia sẻ tập tin cũng như tin nhắn đến các thiết bị phụ cận một cách bảo mật thông qua mạng nội bộ mà không cần kết nối mạng đến bên ngoài.',
@@ -662,7 +662,7 @@ class _Translations$tray$vi extends Translations$tray$en {
   @override
   String get open => _root.general.open;
   @override
-  String get close => 'Đóng LocalSend';
+  String get close => 'Đóng Drop';
   @override
   String get closeWindows => 'Thoát';
 }
@@ -877,7 +877,7 @@ class _Translations$settingsTab$general$vi extends Translations$settingsTab$gene
   @override
   String get launchMinimized => 'Tự khởi động: Khởi động ẩn';
   @override
-  String get showInContextMenu => 'Hiển thị LocalSend ở danh mục';
+  String get showInContextMenu => 'Hiển thị Drop ở danh mục';
   @override
   String get softwareRendering => 'Kết xuất bằng phần mềm';
   @override

@@ -40,7 +40,7 @@ class TranslationsFi extends Translations with BaseTranslations<AppLocale, Trans
 
   // Translations
   @override
-  String get appName => 'LocalSend';
+  String get appName => 'Drop';
   @override
   late final _Translations$general$fi general = _Translations$general$fi._(_root);
   @override
@@ -497,7 +497,7 @@ class _Translations$webSharePage$fi extends Translations$webSharePage$en {
   @override
   String pinHint({required Object pin}) => 'PIN-koodi on "${pin}"';
   @override
-  String get encryptionHint => 'LocalSend käyttää itse allekirjoitettua sertifikaattia. Sinun on hyväksyttävä se selaimessasi.';
+  String get encryptionHint => 'Drop käyttää itse allekirjoitettua sertifikaattia. Sinun on hyväksyttävä se selaimessasi.';
   @override
   String pendingRequests({required Object n}) => 'Odottavat pyynnöt: ${n}';
 }
@@ -521,7 +521,7 @@ class _Translations$aboutPage$fi extends Translations$aboutPage$en {
 
   // Translations
   @override
-  String get title => 'Tietoja LocalSendista';
+  String get title => 'Tietoja Dropista';
   @override
   List<String> get description => [
     'LocalSend on ilmainen, avoimen lähdekoodin sovellus, jonka avulla voit turvallisesti jakaa tiedostoja ja lähettää viestejä läheisten laitteiden kanssa paikallisessa verkossasi ilman internet-yhteyttä.',
@@ -754,7 +754,7 @@ class _Translations$tray$fi extends Translations$tray$en {
   @override
   String get open => 'Avaa';
   @override
-  String get close => 'Lopeta LocalSend';
+  String get close => 'Lopeta Drop';
   @override
   String get closeWindows => 'Poistu';
 }
@@ -969,7 +969,7 @@ class _Translations$settingsTab$general$fi extends Translations$settingsTab$gene
   @override
   String get launchMinimized => 'Automaattinen käynnistys: Käynnistä piiilotettuna';
   @override
-  String get showInContextMenu => 'Näytä LocalSend kontekstivalikossa';
+  String get showInContextMenu => 'Näytä Drop kontekstivalikossa';
   @override
   String get softwareRendering => 'Ohjelmistorenderöinti';
   @override

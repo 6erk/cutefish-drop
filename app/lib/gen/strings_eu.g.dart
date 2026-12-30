@@ -40,7 +40,7 @@ class TranslationsEu extends Translations with BaseTranslations<AppLocale, Trans
 
   // Translations
   @override
-  String get appName => 'LocalSend';
+  String get appName => 'Drop';
   @override
   late final _Translations$general$eu general = _Translations$general$eu._(_root);
   @override
@@ -495,7 +495,7 @@ class _Translations$webSharePage$eu extends Translations$webSharePage$en {
   @override
   String pinHint({required Object pin}) => 'PINa "${pin}" da';
   @override
-  String get encryptionHint => 'LocalSend-ek autosinatutako zertifikatuak erabiltzen ditu. Nabigatzailean onartu behar duzu';
+  String get encryptionHint => 'Drop-ek autosinatutako zertifikatuak erabiltzen ditu. Nabigatzailean onartu behar duzu';
   @override
   String pendingRequests({required Object n}) => 'Eskerak: ${n}';
 }
@@ -519,7 +519,7 @@ class _Translations$aboutPage$eu extends Translations$aboutPage$en {
 
   // Translations
   @override
-  String get title => 'LocalSend buruz';
+  String get title => 'Drop buruz';
   @override
   List<String> get description => [
     'LocalSend doako eta kode irekiko aplikazio bat da, gertuko gailuekin fitxategiak eta mezuak modu seguruan partekatzeko aukera ematen dizuna zure sare lokalaren bidez, interneteko konexiorik behar izan gabe.',
@@ -662,7 +662,7 @@ class _Translations$tray$eu extends Translations$tray$en {
   @override
   String get open => _root.general.open;
   @override
-  String get close => 'Itxi LocalSend';
+  String get close => 'Itxi Drop';
   @override
   String get closeWindows => 'Irten';
 }
@@ -877,7 +877,7 @@ class _Translations$settingsTab$general$eu extends Translations$settingsTab$gene
   @override
   String get launchMinimized => 'Hasieratze automatikoa: hasi txikituta';
   @override
-  String get showInContextMenu => 'Erakutsi LocalSend testuinguru menuan';
+  String get showInContextMenu => 'Erakutsi Drop testuinguru menuan';
   @override
   String get softwareRendering => 'Software bidezko errendatzea';
   @override

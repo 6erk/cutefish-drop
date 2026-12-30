@@ -40,7 +40,7 @@ class TranslationsEt extends Translations with BaseTranslations<AppLocale, Trans
 
   // Translations
   @override
-  String get appName => 'LocalSend';
+  String get appName => 'Drop';
   @override
   late final _Translations$general$et general = _Translations$general$et._(_root);
   @override
@@ -495,7 +495,7 @@ class _Translations$webSharePage$et extends Translations$webSharePage$en {
   @override
   String pinHint({required Object pin}) => 'PIN-kood on „${pin}“';
   @override
-  String get encryptionHint => 'LocalSend kasutab enda poolt allkirjastatud sertifikaate. Ühenduse toimimiseks palun nõustu nendega veebibrauseris.';
+  String get encryptionHint => 'Drop kasutab enda poolt allkirjastatud sertifikaate. Ühenduse toimimiseks palun nõustu nendega veebibrauseris.';
   @override
   String pendingRequests({required Object n}) => 'Ootel päringuid: ${n}';
 }
@@ -519,7 +519,7 @@ class _Translations$aboutPage$et extends Translations$aboutPage$en {
 
   // Translations
   @override
-  String get title => 'Rakenduse teave: LocalSend';
+  String get title => 'Rakenduse teave: Drop';
   @override
   List<String> get description => [
     'LocalSend põhineb avatud lähtekoodil, on kõikide jaoks vaba ning tasuta kasutatav. Rakenduse eesmärgiks on võimaldada failide ja tekstide jagamist kohtvõrgus asuvate arvutite vahel nii, et välist internetiühendust pole vaja kasutada.',
@@ -662,7 +662,7 @@ class _Translations$tray$et extends Translations$tray$en {
   @override
   String get open => _root.general.open;
   @override
-  String get close => 'Sulge LocalSend';
+  String get close => 'Sulge Drop';
   @override
   String get closeWindows => 'Välju';
 }
@@ -877,7 +877,7 @@ class _Translations$settingsTab$general$et extends Translations$settingsTab$gene
   @override
   String get launchMinimized => 'Automaatsel käivitamisel: käivita peidetuna';
   @override
-  String get showInContextMenu => 'Näita LocalSendi kontekstimenüüs';
+  String get showInContextMenu => 'Näita Dropi kontekstimenüüs';
   @override
   String get softwareRendering => 'Tarkvaraline renderdamine';
   @override

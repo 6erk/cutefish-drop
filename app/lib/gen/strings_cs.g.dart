@@ -40,7 +40,7 @@ class TranslationsCs extends Translations with BaseTranslations<AppLocale, Trans
 
   // Translations
   @override
-  String get appName => 'LocalSend';
+  String get appName => 'Drop';
   @override
   late final _Translations$general$cs general = _Translations$general$cs._(_root);
   @override
@@ -495,7 +495,7 @@ class _Translations$webSharePage$cs extends Translations$webSharePage$en {
   @override
   String pinHint({required Object pin}) => 'PIN je "${pin}"';
   @override
-  String get encryptionHint => 'LocalSend používá self-signed certifikát. Musíte ho přijmout ve vašem prohlížeči.';
+  String get encryptionHint => 'Drop používá self-signed certifikát. Musíte ho přijmout ve vašem prohlížeči.';
   @override
   String pendingRequests({required Object n}) => 'Čekající žádosti: ${n}';
 }
@@ -519,7 +519,7 @@ class _Translations$aboutPage$cs extends Translations$aboutPage$en {
 
   // Translations
   @override
-  String get title => 'O aplikaci LocalSend';
+  String get title => 'O aplikaci Drop';
   @override
   List<String> get description => [
     'LocalSend je bezplatná aplikace s otevřeným zdrojovým kódem, která vám umožňuje bezpečně sdílet soubory a zprávy s okolními zařízeními přes vaši místní síť, aniž byste potřebovali připojení k internetu.',
@@ -661,7 +661,7 @@ class _Translations$tray$cs extends Translations$tray$en {
   @override
   String get open => _root.general.open;
   @override
-  String get close => 'Ukončit LocalSend';
+  String get close => 'Ukončit Drop';
   @override
   String get closeWindows => 'Konec';
 }
@@ -876,7 +876,7 @@ class _Translations$settingsTab$general$cs extends Translations$settingsTab$gene
   @override
   String get launchMinimized => 'Automatické spuštění: skrytý start';
   @override
-  String get showInContextMenu => 'Zobrazit LocalSend v kontextové nabídce';
+  String get showInContextMenu => 'Zobrazit Drop v kontextové nabídce';
   @override
   String get softwareRendering => 'Softwarové vykreslování';
   @override

@@ -40,7 +40,7 @@ class TranslationsFr extends Translations with BaseTranslations<AppLocale, Trans
 
   // Translations
   @override
-  String get appName => 'LocalSend';
+  String get appName => 'Drop';
   @override
   late final _Translations$general$fr general = _Translations$general$fr._(_root);
   @override
@@ -496,7 +496,7 @@ class _Translations$webSharePage$fr extends Translations$webSharePage$en {
   @override
   String pinHint({required Object pin}) => 'Le code PIN est "${pin}"';
   @override
-  String get encryptionHint => 'LocalSend utilise un certificat auto-signé. Vous devez l\'accepter dans le navigateur.';
+  String get encryptionHint => 'Drop utilise un certificat auto-signé. Vous devez l\'accepter dans le navigateur.';
   @override
   String pendingRequests({required Object n}) => 'Requêtes en attente : ${n}';
 }
@@ -520,7 +520,7 @@ class _Translations$aboutPage$fr extends Translations$aboutPage$en {
 
   // Translations
   @override
-  String get title => 'À propos de LocalSend';
+  String get title => 'À propos de Drop';
   @override
   List<String> get description => [
     'Localsend est un logiciel gratuit et open-source qui vous permet de partager de manière sécurisée des fichiers et des messages avec d\'autres appareils connectés à votre réseau local. Une connexion à internet n\'est pas requise.',
@@ -663,7 +663,7 @@ class _Translations$tray$fr extends Translations$tray$en {
   @override
   String get open => _root.general.open;
   @override
-  String get close => 'Quitter LocalSend';
+  String get close => 'Quitter Drop';
   @override
   String get closeWindows => 'Fermer';
 }
@@ -878,7 +878,7 @@ class _Translations$settingsTab$general$fr extends Translations$settingsTab$gene
   @override
   String get launchMinimized => 'Minimiser LocalSend lors du lancement';
   @override
-  String get showInContextMenu => 'Afficher LocalSend dans le menu contextuel';
+  String get showInContextMenu => 'Afficher Drop dans le menu contextuel';
   @override
   String get softwareRendering => 'Rendu logiciel';
   @override
@@ -1410,7 +1410,7 @@ class _Translations$dialogs$noPermission$fr extends Translations$dialogs$noPermi
 
   // Translations
   @override
-  String get title => 'LocalSend n\'a pas la permission';
+  String get title => 'Drop n\'a pas la permission';
   @override
   String get content => 'Vous n\'avez pas accordé les autorisations nécessaires. Veuillez les accorder dans les paramètres systèmes.';
 }

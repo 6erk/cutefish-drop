@@ -40,7 +40,7 @@ class TranslationsHi extends Translations with BaseTranslations<AppLocale, Trans
 
   // Translations
   @override
-  String get appName => 'स्थानीय भेजें (फाइल भेजो)';
+  String get appName => 'Drop';
   @override
   late final _Translations$general$hi general = _Translations$general$hi._(_root);
   @override
@@ -521,7 +521,7 @@ class _Translations$aboutPage$hi extends Translations$aboutPage$en {
 
   // Translations
   @override
-  String get title => 'LocalSend के बारे में';
+  String get title => 'Drop के बारे में';
   @override
   List<String> get description => [
     'LocalSend एक मुफ्त, ओपन-सोर्स ऐप है जो आपको अपने स्थानीय नेटवर्क पर पास के डिवाइसों के साथ इंटरनेट कनेक्शन की आवश्यकता के बिना सुरक्षित रूप से फाइलें और संदेश साझा करने की अनुमति देता है।',
@@ -746,7 +746,7 @@ class _Translations$tray$hi extends Translations$tray$en {
   @override
   String get open => _root.general.open;
   @override
-  String get close => 'LocalSend बंद करें';
+  String get close => 'Drop बंद करें';
   @override
   String get closeWindows => 'बाहर जाएं।';
 }
@@ -961,7 +961,7 @@ class _Translations$settingsTab$general$hi extends Translations$settingsTab$gene
   @override
   String get launchMinimized => 'ऑटोस्टार्ट: छुपा हुआ प्रारंभ करें';
   @override
-  String get showInContextMenu => 'कॉन्टेक्स्ट मेनू में LocalSend दिखाएं';
+  String get showInContextMenu => 'कॉन्टेक्स्ट मेनू में Drop दिखाएं';
   @override
   String get softwareRendering => 'सॉफ़्टवेयर रेंडरिंग';
   @override

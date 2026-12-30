@@ -40,7 +40,7 @@ class TranslationsHe extends Translations with BaseTranslations<AppLocale, Trans
 
   // Translations
   @override
-  String get appName => 'LocalSend';
+  String get appName => 'Drop';
   @override
   late final _Translations$general$he general = _Translations$general$he._(_root);
   @override
@@ -495,7 +495,7 @@ class _Translations$webSharePage$he extends Translations$webSharePage$en {
   @override
   String pinHint({required Object pin}) => 'הסיסמה היא "${pin}"';
   @override
-  String get encryptionHint => 'LocalSend משתמש בתעודה עצמית. עליך לאשר אותה בדפדפן.';
+  String get encryptionHint => 'Drop משתמש בתעודה עצמית. עליך לאשר אותה בדפדפן.';
   @override
   String pendingRequests({required Object n}) => 'בקשות בהמתנה: ${n}';
 }
@@ -519,7 +519,7 @@ class _Translations$aboutPage$he extends Translations$aboutPage$en {
 
   // Translations
   @override
-  String get title => 'אודות LocalSend';
+  String get title => 'אודות Drop';
   @override
   List<String> get description => [
     'LocalSend היא אפליקציית קוד פתוח חינמית המאפשרת לשתף קבצים והודעות בצורה מאובטחת עם מכשירים קרובים דרך הרשת המקומית מבלי להזדקק לחיבור לאינטרנט.',
@@ -661,7 +661,7 @@ class _Translations$tray$he extends Translations$tray$en {
   @override
   String get open => _root.general.open;
   @override
-  String get close => 'צא מ-LocalSend';
+  String get close => 'צא מ-Drop';
   @override
   String get closeWindows => 'יציאה';
 }
@@ -875,7 +875,7 @@ class _Translations$settingsTab$general$he extends Translations$settingsTab$gene
   @override
   String get launchMinimized => 'הפעלה אוטומטית: התחל מוסתר';
   @override
-  String get showInContextMenu => 'הצג את LocalSend בתפריט ההקשר';
+  String get showInContextMenu => 'הצג את Drop בתפריט ההקשר';
   @override
   String get softwareRendering => 'רינדור תוכנה';
   @override

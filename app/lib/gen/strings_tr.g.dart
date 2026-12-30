@@ -40,7 +40,7 @@ class TranslationsTr extends Translations with BaseTranslations<AppLocale, Trans
 
   // Translations
   @override
-  String get appName => 'LocalSend';
+  String get appName => 'Drop';
   @override
   late final _Translations$general$tr general = _Translations$general$tr._(_root);
   @override
@@ -497,7 +497,7 @@ class _Translations$webSharePage$tr extends Translations$webSharePage$en {
   @override
   String pinHint({required Object pin}) => 'PIN kodu: "${pin}"';
   @override
-  String get encryptionHint => 'LocalSend kendinden imzalı (self-signed) bir sertifika kullanır. Tarayıcınızda bu sertifikayı onaylamanız gerekir.';
+  String get encryptionHint => 'Drop kendinden imzalı (self-signed) bir sertifika kullanır. Tarayıcınızda bu sertifikayı onaylamanız gerekir.';
   @override
   String pendingRequests({required Object n}) => 'Bekleyen istekler: ${n}';
 }
@@ -521,7 +521,7 @@ class _Translations$aboutPage$tr extends Translations$aboutPage$en {
 
   // Translations
   @override
-  String get title => 'LocalSend Hakkında';
+  String get title => 'Drop Hakkında';
   @override
   List<String> get description => [
     'LocalSend; internet bağlantısına ihtiyaç duymadan, yerel ağınız üzerinden yakındaki cihazlarla güvenli bir şekilde dosya ve mesaj paylaşmanızı sağlayan ücretsiz ve açık kaynaklı bir uygulamadır.',
@@ -747,7 +747,7 @@ class _Translations$tray$tr extends Translations$tray$en {
   @override
   String get open => _root.general.open;
   @override
-  String get close => 'LocalSend\'den Çık';
+  String get close => 'Drop\'den Çık';
   @override
   String get closeWindows => 'Çıkış';
 }
@@ -962,7 +962,7 @@ class _Translations$settingsTab$general$tr extends Translations$settingsTab$gene
   @override
   String get launchMinimized => 'Otomatik başlatma: Gizli başlat';
   @override
-  String get showInContextMenu => 'Sağ tık menüsünde LocalSend\'i göster';
+  String get showInContextMenu => 'Sağ tık menüsünde Drop\'i göster';
   @override
   String get softwareRendering => 'Yazılımsal işleme';
   @override

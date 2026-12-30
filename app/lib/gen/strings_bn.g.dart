@@ -40,7 +40,7 @@ class TranslationsBn extends Translations with BaseTranslations<AppLocale, Trans
 
   // Translations
   @override
-  String get appName => 'লোকালসেন্ড';
+  String get appName => 'Drop';
   @override
   late final _Translations$general$bn general = _Translations$general$bn._(_root);
   @override
@@ -497,7 +497,7 @@ class _Translations$webSharePage$bn extends Translations$webSharePage$en {
   @override
   String pinHint({required Object pin}) => 'পিনটি "${pin}"';
   @override
-  String get encryptionHint => 'LocalSend একটি সেল্ফ-সাইন্ড সার্টিফিকেট ব্যবহার করে। আপনাকে ব্রাউজারে এটি একসেপ্ট করতে হবে।';
+  String get encryptionHint => 'Drop একটি সেল্ফ-সাইন্ড সার্টিফিকেট ব্যবহার করে। আপনাকে ব্রাউজারে এটি একসেপ্ট করতে হবে।';
   @override
   String pendingRequests({required Object n}) => 'রিকুয়েস্ট অপেক্ষারত: ${n}';
 }
@@ -521,7 +521,7 @@ class _Translations$aboutPage$bn extends Translations$aboutPage$en {
 
   // Translations
   @override
-  String get title => 'LocalSend সম্পর্কে';
+  String get title => 'Drop সম্পর্কে';
   @override
   List<String> get description => [
     'LocalSend হল একটি ফ্রী, ওপেন সোর্স অ্যাপ যা ইন্টারনেট ছাড়াই আপনার লোকাল নেটওয়ার্কের ডিভাইসগুলির সাথে ফাইল এবং মেসেজ নিরাপদে শেয়ার করতে দেয়৷',
@@ -747,7 +747,7 @@ class _Translations$tray$bn extends Translations$tray$en {
   @override
   String get open => _root.general.open;
   @override
-  String get close => 'LocalSend থেকে বের হোন';
+  String get close => 'Drop থেকে বের হোন';
   @override
   String get closeWindows => 'সব উইন্ডো বন্ধ করুন';
 }
@@ -962,7 +962,7 @@ class _Translations$settingsTab$general$bn extends Translations$settingsTab$gene
   @override
   String get launchMinimized => 'অটোস্টার্ট: হিডেন রেখে শুরু করুন';
   @override
-  String get showInContextMenu => 'কনটেক্সট মেনুতে LocalSend দেখান';
+  String get showInContextMenu => 'কনটেক্সট মেনুতে Drop দেখান';
   @override
   String get softwareRendering => 'সফটওয়্যার রেন্ডারিং';
   @override

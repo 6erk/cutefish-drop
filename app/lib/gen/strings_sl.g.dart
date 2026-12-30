@@ -40,7 +40,7 @@ class TranslationsSl extends Translations with BaseTranslations<AppLocale, Trans
 
   // Translations
   @override
-  String get appName => 'LocalSend';
+  String get appName => 'Drop';
   @override
   late final _Translations$general$sl general = _Translations$general$sl._(_root);
   @override
@@ -497,7 +497,7 @@ class _Translations$webSharePage$sl extends Translations$webSharePage$en {
   @override
   String pinHint({required Object pin}) => 'PIN je "${pin}"';
   @override
-  String get encryptionHint => 'LocalSend uporablja samopodpisano potrdilo. Sprejeti ga morate v svojem brskalniku.';
+  String get encryptionHint => 'Drop uporablja samopodpisano potrdilo. Sprejeti ga morate v svojem brskalniku.';
   @override
   String pendingRequests({required Object n}) => 'Čakajoče zahteve: ${n}';
 }
@@ -521,7 +521,7 @@ class _Translations$aboutPage$sl extends Translations$aboutPage$en {
 
   // Translations
   @override
-  String get title => 'O LocalSend';
+  String get title => 'O Drop';
   @override
   List<String> get description => [
     'LocalSend je brezplačna, odprtokodna aplikacija, ki vam omogoča varno deljenje datotek in sporočil z napravami v bližini prek lokalnega omrežja brez potrebe po internetni povezavi.',
@@ -746,7 +746,7 @@ class _Translations$tray$sl extends Translations$tray$en {
   @override
   String get open => _root.general.open;
   @override
-  String get close => 'Zapri LocalSend';
+  String get close => 'Zapri Drop';
   @override
   String get closeWindows => 'Izhod';
 }
@@ -961,7 +961,7 @@ class _Translations$settingsTab$general$sl extends Translations$settingsTab$gene
   @override
   String get launchMinimized => 'Samodejni zagon: Začni skrito';
   @override
-  String get showInContextMenu => 'Prikaži LocalSend v kontekstnem meniju';
+  String get showInContextMenu => 'Prikaži Drop v kontekstnem meniju';
   @override
   String get softwareRendering => 'Programsko upodabljanje';
   @override

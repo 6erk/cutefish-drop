@@ -40,7 +40,7 @@ class TranslationsZhHk extends Translations with BaseTranslations<AppLocale, Tra
 
   // Translations
   @override
-  String get appName => 'LocalSend';
+  String get appName => 'Drop';
   @override
   late final Translations$general$zh_HK general = Translations$general$zh_HK.internal(_root);
   @override
@@ -494,7 +494,7 @@ class Translations$webSharePage$zh_HK extends Translations$webSharePage$en {
   @override
   String pinHint({required Object pin}) => '密碼為「${pin}」';
   @override
-  String get encryptionHint => 'LocalSend 用嘅係自我簽署憑證。麻煩你喺瀏覽器度允許咗佢。';
+  String get encryptionHint => 'Drop 用嘅係自我簽署憑證。麻煩你喺瀏覽器度允許咗佢。';
   @override
   String pendingRequests({required Object n}) => '仲有 ${n} 個請求未處理';
 }
@@ -518,7 +518,7 @@ class Translations$aboutPage$zh_HK extends Translations$aboutPage$en {
 
   // Translations
   @override
-  String get title => '關於 LocalSend';
+  String get title => '關於 Drop';
   @override
   List<String> get description => [
     'LocalSend 係一款免費嘅開源應用程式，佢可以透過區域網絡幫你安全噉將檔案同訊息分享畀附近嘅裝置，全程無需互聯網連線。',
@@ -664,7 +664,7 @@ class Translations$tray$zh_HK extends Translations$tray$en {
   @override
   String get open => _root.general.open;
   @override
-  String get close => '退出 LocalSend';
+  String get close => '退出 Drop';
   @override
   String get closeWindows => '離開';
 }
@@ -879,7 +879,7 @@ class Translations$settingsTab$general$zh_HK extends Translations$settingsTab$ge
   @override
   String get launchMinimized => '自動啟動成通知圖示';
   @override
-  String get showInContextMenu => '喺檔案功能表嘅「傳送到」項目顯示 LocalSend';
+  String get showInContextMenu => '喺檔案功能表嘅「傳送到」項目顯示 Drop';
   @override
   String get softwareRendering => '軟件渲染';
   @override

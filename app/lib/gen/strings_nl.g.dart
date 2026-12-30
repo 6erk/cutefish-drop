@@ -40,7 +40,7 @@ class TranslationsNl extends Translations with BaseTranslations<AppLocale, Trans
 
   // Translations
   @override
-  String get appName => 'LocalSend';
+  String get appName => 'Drop';
   @override
   late final _Translations$general$nl general = _Translations$general$nl._(_root);
   @override
@@ -495,7 +495,7 @@ class _Translations$webSharePage$nl extends Translations$webSharePage$en {
   @override
   String pinHint({required Object pin}) => 'De PINcode is "${pin}"';
   @override
-  String get encryptionHint => 'LocalSend maakt gebruik van een zelfondertekend certificaat. Je moet dit accepteren in je browser.';
+  String get encryptionHint => 'Drop maakt gebruik van een zelfondertekend certificaat. Je moet dit accepteren in je browser.';
   @override
   String pendingRequests({required Object n}) => 'Openstaande verzoeken: ${n}';
 }
@@ -519,7 +519,7 @@ class _Translations$aboutPage$nl extends Translations$aboutPage$en {
 
   // Translations
   @override
-  String get title => 'Over LocalSend';
+  String get title => 'Over Drop';
   @override
   List<String> get description => [
     'LocalSend is een gratis en opensource app waarmee je veilig bestanden en berichten met apparaten op je lokale netwerk kunt delen, zonder internetverbinding.',
@@ -662,7 +662,7 @@ class _Translations$tray$nl extends Translations$tray$en {
   @override
   String get open => _root.general.open;
   @override
-  String get close => 'LocalSend afsluiten';
+  String get close => 'Drop afsluiten';
   @override
   String get closeWindows => 'Sluiten';
 }
@@ -877,7 +877,7 @@ class _Translations$settingsTab$general$nl extends Translations$settingsTab$gene
   @override
   String get launchMinimized => 'Automatisch starten: verborgen';
   @override
-  String get showInContextMenu => 'LocalSend weergeven in contextmenu';
+  String get showInContextMenu => 'Drop weergeven in contextmenu';
   @override
   String get softwareRendering => 'Softwarematige weergave';
   @override

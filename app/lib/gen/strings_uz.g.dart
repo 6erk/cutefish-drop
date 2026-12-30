@@ -40,7 +40,7 @@ class TranslationsUz extends Translations with BaseTranslations<AppLocale, Trans
 
   // Translations
   @override
-  String get appName => 'LocalSend';
+  String get appName => 'Drop';
   @override
   late final _Translations$general$uz general = _Translations$general$uz._(_root);
   @override
@@ -495,7 +495,7 @@ class _Translations$webSharePage$uz extends Translations$webSharePage$en {
   @override
   String pinHint({required Object pin}) => 'PIN "${pin}"';
   @override
-  String get encryptionHint => 'LocalSend oʻz-oʻzini imzolagan sertifikatdan foydalanadi. Uni brauzeringizda qabul qilishingiz kerak.';
+  String get encryptionHint => 'Drop oʻz-oʻzini imzolagan sertifikatdan foydalanadi. Uni brauzeringizda qabul qilishingiz kerak.';
   @override
   String pendingRequests({required Object n}) => 'Kutilayotgan soʻrovlar: ${n}';
 }
@@ -519,7 +519,7 @@ class _Translations$aboutPage$uz extends Translations$aboutPage$en {
 
   // Translations
   @override
-  String get title => 'LocalSend haqida';
+  String get title => 'Drop haqida';
   @override
   List<String> get description => [
     'LocalSend — bu bepul, ochiq manbali ilova boʻlib, u internet ulanishisiz mahalliy tarmoq orqali yaqin atrofdagi qurilmalar bilan fayllar va xabarlarni xavfsiz ulashish imkonini beradi.',
@@ -662,7 +662,7 @@ class _Translations$tray$uz extends Translations$tray$en {
   @override
   String get open => _root.general.open;
   @override
-  String get close => 'LocalSenddan chiqish';
+  String get close => 'Dropdan chiqish';
   @override
   String get closeWindows => 'Chiqish';
 }
@@ -877,7 +877,7 @@ class _Translations$settingsTab$general$uz extends Translations$settingsTab$gene
   @override
   String get launchMinimized => 'Avtomatik ishga tushirish: yashirin holda boshlash';
   @override
-  String get showInContextMenu => 'LocalSendni kontekst menyusida koʻrsatish';
+  String get showInContextMenu => 'Dropni kontekst menyusida koʻrsatish';
   @override
   String get softwareRendering => 'Dasturiy renderlash';
   @override

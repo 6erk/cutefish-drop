@@ -40,7 +40,7 @@ class TranslationsUk extends Translations with BaseTranslations<AppLocale, Trans
 
   // Translations
   @override
-  String get appName => 'LocalSend';
+  String get appName => 'Drop';
   @override
   late final _Translations$general$uk general = _Translations$general$uk._(_root);
   @override
@@ -495,7 +495,7 @@ class _Translations$webSharePage$uk extends Translations$webSharePage$en {
   @override
   String pinHint({required Object pin}) => 'PIN-код: «${pin}»';
   @override
-  String get encryptionHint => 'LocalSend використовує самопідписаний сертифікат. Вам потрібно прийняти його в браузері.';
+  String get encryptionHint => 'Drop використовує самопідписаний сертифікат. Вам потрібно прийняти його в браузері.';
   @override
   String pendingRequests({required Object n}) => 'Запити, що очікують на розгляд: ${n}';
 }
@@ -519,7 +519,7 @@ class _Translations$aboutPage$uk extends Translations$aboutPage$en {
 
   // Translations
   @override
-  String get title => 'Про LocalSend';
+  String get title => 'Про Drop';
   @override
   List<String> get description => [
     'LocalSend — це безплатна програма з відкритим вихідним кодом, яка дозволяє вам безпечно обмінюватися файлами та повідомленнями з пристроями поблизу через локальну мережу, без необхідності підключення до Інтернету.',
@@ -662,7 +662,7 @@ class _Translations$tray$uk extends Translations$tray$en {
   @override
   String get open => _root.general.open;
   @override
-  String get close => 'Вийти з LocalSend';
+  String get close => 'Вийти з Drop';
   @override
   String get closeWindows => 'Вийти';
 }
@@ -877,7 +877,7 @@ class _Translations$settingsTab$general$uk extends Translations$settingsTab$gene
   @override
   String get launchMinimized => 'Прихований автозапуск';
   @override
-  String get showInContextMenu => 'Відображати LocalSend в контекстному меню';
+  String get showInContextMenu => 'Відображати Drop в контекстному меню';
   @override
   String get softwareRendering => 'Програмний рендеринг';
   @override

@@ -40,7 +40,7 @@ class TranslationsAz extends Translations with BaseTranslations<AppLocale, Trans
 
   // Translations
   @override
-  String get appName => 'LocalSend';
+  String get appName => 'Drop';
   @override
   late final _Translations$general$az general = _Translations$general$az._(_root);
   @override
@@ -495,7 +495,7 @@ class _Translations$webSharePage$az extends Translations$webSharePage$en {
   @override
   String pinHint({required Object pin}) => 'Sizin PIN: "${pin}"';
   @override
-  String get encryptionHint => 'LocalSend özü imzalanmış sertifikatdan istifadə edir. Siz onu brauzerinizdə qəbul etməlisiniz.';
+  String get encryptionHint => 'Drop özü imzalanmış sertifikatdan istifadə edir. Siz onu brauzerinizdə qəbul etməlisiniz.';
   @override
   String pendingRequests({required Object n}) => 'Gözləyən sorğular: ${n}';
 }
@@ -519,7 +519,7 @@ class _Translations$aboutPage$az extends Translations$aboutPage$en {
 
   // Translations
   @override
-  String get title => 'LocalSend haqqında';
+  String get title => 'Drop haqqında';
   @override
   List<String> get description => [
     'LocalSend internet bağlantısına ehtiyac olmadan lokal şəbəkə üzərindən yaxınlıqdakı cihazlarla faylları və mesajları təhlükəsiz paylaşmağa imkan verən pulsuz, açıq mənbəli proqramdır.',
@@ -662,7 +662,7 @@ class _Translations$tray$az extends Translations$tray$en {
   @override
   String get open => _root.general.open;
   @override
-  String get close => 'LocalSend-dən çıx';
+  String get close => 'Drop-dən çıx';
   @override
   String get closeWindows => 'Çıxış';
 }
@@ -877,7 +877,7 @@ class _Translations$settingsTab$general$az extends Translations$settingsTab$gene
   @override
   String get launchMinimized => 'Birbaşa başlat: Gizli başlat';
   @override
-  String get showInContextMenu => 'Məzmun menyusunda LocalSend-i göstər';
+  String get showInContextMenu => 'Məzmun menyusunda Drop-i göstər';
   @override
   String get softwareRendering => 'Proqram təminatı ilə renderləmə';
   @override

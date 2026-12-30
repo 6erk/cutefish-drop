@@ -40,7 +40,7 @@ class TranslationsMs extends Translations with BaseTranslations<AppLocale, Trans
 
   // Translations
   @override
-  String get appName => 'LocalSend';
+  String get appName => 'Drop';
   @override
   late final _Translations$general$ms general = _Translations$general$ms._(_root);
   @override
@@ -497,7 +497,7 @@ class _Translations$webSharePage$ms extends Translations$webSharePage$en {
   @override
   String pinHint({required Object pin}) => 'PIN ialah "${pin}"';
   @override
-  String get encryptionHint => 'LocalSend menggunakan sijil yang ditandatangani sendiri. Anda perlu menerimanya di pelayar anda.';
+  String get encryptionHint => 'Drop menggunakan sijil yang ditandatangani sendiri. Anda perlu menerimanya di pelayar anda.';
   @override
   String pendingRequests({required Object n}) => 'Permintaan yang masih belum selesai: ${n}';
 }
@@ -521,7 +521,7 @@ class _Translations$aboutPage$ms extends Translations$aboutPage$en {
 
   // Translations
   @override
-  String get title => 'Tentang LocalSend';
+  String get title => 'Tentang Drop';
   @override
   List<String> get description => [
     'LocalSend adalah aplikasi percuma dan sumber terbuka yang membolehkan anda berkongsi fail dan mesej secara selamat dan terjamin dengan peranti berdekatan yang berada dalam rangkaian tempatan anda tanpa memerlukan sebarang sambungan internet.',
@@ -744,7 +744,7 @@ class _Translations$tray$ms extends Translations$tray$en {
   @override
   String get open => _root.general.open;
   @override
-  String get close => 'Keluar LocalSend';
+  String get close => 'Keluar Drop';
   @override
   String get closeWindows => 'Keluar';
 }
@@ -959,7 +959,7 @@ class _Translations$settingsTab$general$ms extends Translations$settingsTab$gene
   @override
   String get launchMinimized => 'Mula automatik: Mula tersembunyi';
   @override
-  String get showInContextMenu => 'Tunjukkan LocalSend dalam menu konteks';
+  String get showInContextMenu => 'Tunjukkan Drop dalam menu konteks';
   @override
   String get softwareRendering => 'Pemaparan perisian';
   @override

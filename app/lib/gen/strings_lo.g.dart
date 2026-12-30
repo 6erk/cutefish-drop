@@ -40,7 +40,7 @@ class TranslationsLo extends Translations with BaseTranslations<AppLocale, Trans
 
   // Translations
   @override
-  String get appName => 'LocalSend';
+  String get appName => 'Drop';
   @override
   late final _Translations$general$lo general = _Translations$general$lo._(_root);
   @override
@@ -497,7 +497,7 @@ class _Translations$webSharePage$lo extends Translations$webSharePage$en {
   @override
   String pinHint({required Object pin}) => 'PIN ຄື "${pin}"';
   @override
-  String get encryptionHint => 'LocalSend ໃຊ້ໃບຮັບຮອງທີ່ເຊັນດ້ວຍຕົນເອງ. ທ່ານຕ້ອງຍອມຮັບມັນຢູ່ໃນບຣາວເຊີຂອງທ່ານ.';
+  String get encryptionHint => 'Drop ໃຊ້ໃບຮັບຮອງທີ່ເຊັນດ້ວຍຕົນເອງ. ທ່ານຕ້ອງຍອມຮັບມັນຢູ່ໃນບຣາວເຊີຂອງທ່ານ.';
   @override
   String pendingRequests({required Object n}) => 'ຄຳຂໍທີ່ລໍຖ້າ: ${n}';
 }
@@ -521,7 +521,7 @@ class _Translations$aboutPage$lo extends Translations$aboutPage$en {
 
   // Translations
   @override
-  String get title => 'ກ່ຽວກັບ LocalSend';
+  String get title => 'ກ່ຽວກັບ Drop';
   @override
   List<String> get description => [
     'LocalSend ເປັນແອັບຟຣີແບບໂອເພັນຊອດ ທີ່ໃຫ້ທ່ານແບ່ງປັນໄຟລ໌ ແລະ ຂໍ້ຄວາມກັບອຸປະກອນໃກ້ຄຽງຜ່ານເຄືອຂ່າຍທ້ອງຖິ່ນຂອງທ່ານໄດ້ຢ່າງປອດໄພ ໂດຍບໍ່ຈຳເປັນຕ້ອງມີການເຊື່ອມຕໍ່ອິນເຕີເນັດ.',
@@ -744,7 +744,7 @@ class _Translations$tray$lo extends Translations$tray$en {
   @override
   String get open => _root.general.open;
   @override
-  String get close => 'ອອກຈາກ LocalSend';
+  String get close => 'ອອກຈາກ Drop';
   @override
   String get closeWindows => 'ອອກ';
 }
@@ -958,7 +958,7 @@ class _Translations$settingsTab$general$lo extends Translations$settingsTab$gene
   @override
   String get launchMinimized => 'ເປີດອັດຕະໂນມັດ: ເລີ່ມແບບເຊື່ອງ';
   @override
-  String get showInContextMenu => 'ສະແດງ LocalSend ໃນເມນູຄລິກຂວາ';
+  String get showInContextMenu => 'ສະແດງ Drop ໃນເມນູຄລິກຂວາ';
   @override
   String get softwareRendering => 'ສະແດງຜົນດ້ວຍຊອບແວ';
   @override

@@ -41,7 +41,7 @@ class TranslationsSrCyrl extends TranslationsSr with BaseTranslations<AppLocale,
 
   // Translations
   @override
-  String get appName => 'LocalSend';
+  String get appName => 'Drop';
   @override
   late final _Translations$general$sr_Cyrl general = _Translations$general$sr_Cyrl._(_root);
   @override
@@ -498,7 +498,7 @@ class _Translations$webSharePage$sr_Cyrl extends Translations$webSharePage$sr {
   @override
   String pinHint({required Object pin}) => 'PIN је ${pin}“„';
   @override
-  String get encryptionHint => 'LocalSend користи самопотписани сертификат. Морате га прихватити у свом прегледачу.';
+  String get encryptionHint => 'Drop користи самопотписани сертификат. Морате га прихватити у свом прегледачу.';
   @override
   String pendingRequests({required Object n}) => 'Захтеви на чекању: ${n}';
 }
@@ -522,7 +522,7 @@ class _Translations$aboutPage$sr_Cyrl extends Translations$aboutPage$sr {
 
   // Translations
   @override
-  String get title => 'О LocalSend-у';
+  String get title => 'О Drop-у';
   @override
   List<String> get description => [
     'LocalSend је бесплатна апликација отвореног кода која вам омогућава да безбедно делите фајлове и поруке са уређајима у близини преко ваше локалне мреже, без потребе за интернет везом.',
@@ -751,7 +751,7 @@ class _Translations$tray$sr_Cyrl extends Translations$tray$sr {
   @override
   String get open => _root.general.open;
   @override
-  String get close => 'Напусти LocalSend';
+  String get close => 'Напусти Drop';
   @override
   String get closeWindows => 'Изађи';
 }
@@ -967,7 +967,7 @@ class _Translations$settingsTab$general$sr_Cyrl extends Translations$settingsTab
   @override
   String get launchMinimized => 'Аутоматско покретање: Покретање скривено';
   @override
-  String get showInContextMenu => 'Прикажи LocalSend у контекстуалном менију';
+  String get showInContextMenu => 'Прикажи Drop у контекстуалном менију';
   @override
   String get softwareRendering => 'Софтверско исцртавање';
   @override
