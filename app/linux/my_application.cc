@@ -286,20 +286,17 @@ static void my_application_activate(GApplication* application) {
 
   gtk_window_set_default_size(window, 400, 500);
 
-  if (!start_hidden) {
-    gtk_widget_show(GTK_WIDGET(window));
-  } else {
-    // Realize the window so plugins (like tray) can initialize, 
-    // but don't map it to the screen.
-    gtk_widget_realize(GTK_WIDGET(window));
-  }
-
   g_autoptr(FlDartProject) project = fl_dart_project_new();
   fl_dart_project_set_dart_entrypoint_arguments(project, self->dart_entrypoint_arguments);
 
   bool render_check = setup_renderer(self, start_hidden);
 
   FlView* view = fl_view_new(project);
+  // The Flutter surface is black until its first frame is ready. Use the app's
+  // dark surface colour instead, so starting Drop shows a dark window rather
+  // than a black screen while Flutter starts.
+  GdkRGBA view_background = {28 / 255.0, 28 / 255.0, 29 / 255.0, 1.0};
+  fl_view_set_background_color(view, &view_background);
 
   if (render_check) {
     g_signal_connect_swapped(view, "first-frame", G_CALLBACK(first_frame_cb),
@@ -323,7 +320,12 @@ static void my_application_activate(GApplication* application) {
   fl_register_plugins(FL_PLUGIN_REGISTRY(view));
 
   if (!start_hidden) {
+    gtk_widget_show(GTK_WIDGET(window));
     gtk_widget_grab_focus(GTK_WIDGET(view));
+  } else {
+    // Realize the window so plugins (like tray) can initialize,
+    // but don't map it to the screen.
+    gtk_widget_realize(GTK_WIDGET(window));
   }
 }
 
