@@ -31,8 +31,6 @@ No account, no cloud and no server: devices find each other on the same Wi-Fi or
 - 🌍 **Translated** - All the languages of LocalSend, with Drop's own name and strings translated.
 - 🤝 **Works with LocalSend** - Compatible with LocalSend apps on Android, iOS, Windows, macOS and Linux.
 
-<img src="app/assets/img/logo-app-256.png" alt="Drop orbit-ring logo" width="64">
-
 ## Screenshots
 
 <img src="screenshots/drop.png" alt="Drop Receive tab on Cutefish, with the new round logo" width="920">
