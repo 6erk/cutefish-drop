@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:localsend_app/config/app_info.dart';
 import 'package:localsend_app/config/init.dart';
 import 'package:localsend_app/config/init_error.dart';
 import 'package:localsend_app/config/theme.dart';
@@ -53,6 +54,14 @@ class LocalSendApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Rebuilds when the desktop changes its appearance while the app runs.
+    return ListenableBuilder(
+      listenable: CutefishSystemConfig.changes,
+      builder: (context, _) => _buildApp(context),
+    );
+  }
+
+  Widget _buildApp(BuildContext context) {
     final ref = context.ref;
     final (themeMode, colorMode, customColor) = ref.watch(
       settingsProvider.select((settings) => (settings.theme, settings.colorMode, settings.customColor)),
@@ -94,7 +103,7 @@ class LocalSendApp extends StatelessWidget {
           },
           child: ShortcutWatcher(
             child: MaterialApp(
-              title: t.appName,
+              title: kAppName,
               locale: TranslationProvider.of(context).flutterLocale,
               supportedLocales: AppLocaleUtils.supportedLocales,
               localizationsDelegates: GlobalMaterialLocalizations.delegates,

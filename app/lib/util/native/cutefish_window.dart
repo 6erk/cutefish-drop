@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:dbus/dbus.dart';
 import 'package:flutter/foundation.dart';
+import 'package:localsend_app/config/app_info.dart';
 import 'package:localsend_app/util/native/platform_check.dart';
 import 'package:logging/logging.dart';
 
@@ -10,7 +11,7 @@ final _logger = Logger('CutefishWindow');
 const _service = 'org.cutefish.WindowDebug1';
 const _interface = 'org.cutefish.WindowDebug1';
 final _path = DBusObjectPath('/org/cutefish/WindowDebug1');
-const _appId = 'org.localsend.localsend_app';
+const _appId = kAppId;
 
 /// Asks the Cutefish compositor to restore and raise this app's window.
 ///

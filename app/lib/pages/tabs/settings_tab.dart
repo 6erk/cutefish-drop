@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:localsend_app/config/app_info.dart';
 import 'package:localsend_app/config/theme.dart';
 import 'package:localsend_app/gen/strings.g.dart';
 import 'package:localsend_app/model/persistence/color_mode.dart';
@@ -609,7 +610,7 @@ class SettingsTab extends StatelessWidget {
                               children: [
                                 const CutefishAppMark(size: 44),
                                 const SizedBox(height: 8),
-                                const Text('LocalSend', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
+                                const Text(kAppName, style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                                 const SizedBox(height: 2),
                                 ref
                                     .watch(versionProvider)
@@ -828,7 +829,7 @@ extension on ColorMode {
   String get humanName {
     return switch (this) {
       ColorMode.system => t.settingsTab.general.colorOptions.system,
-      ColorMode.localsend => t.appName,
+      ColorMode.localsend => kAppName,
       ColorMode.oled => t.settingsTab.general.colorOptions.oled,
       ColorMode.yaru => 'Yaru',
       ColorMode.custom => t.settingsTab.general.colorOptions.custom,

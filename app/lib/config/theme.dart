@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -6,7 +7,7 @@ import 'package:localsend_app/model/persistence/color_mode.dart';
 import 'package:localsend_app/provider/device_info_provider.dart';
 import 'package:localsend_app/util/native/platform_check.dart';
 import 'package:localsend_app/util/ui/dynamic_colors.dart';
-import 'package:refena_flutter/refena_flutter.dart';
+import 'package:refena_flutter/refena_flutter.dart' hide ChangeNotifier;
 import 'package:yaru/yaru.dart' as yaru;
 
 final _borderRadius = BorderRadius.circular(8);
@@ -39,29 +40,77 @@ class CutefishSystemConfig {
 
   static CutefishSystemConfig? _cached;
   static bool _read = false;
+  static DateTime? _stamp;
+  static DateTime? _lastModified;
+
+  static final _CutefishConfigNotifier _changes = _CutefishConfigNotifier();
+  static bool _watching = false;
+
+  /// Fires when the desktop changes the appearance while the app is running.
+  /// A watch on the config directory does the work; a slow poll catches what
+  /// a watch can miss, such as an atomic rename or a missing directory.
+  static Listenable get changes {
+    _startWatching();
+    return _changes;
+  }
 
   static CutefishSystemConfig get current {
     if (!_read) {
       _read = true;
+      _lastModified = null;
       _cached = _load();
       _stamp = _lastModified;
     }
     return _cached ?? const CutefishSystemConfig();
   }
 
-  static DateTime? _stamp;
-  static DateTime? _lastModified;
-
   /// Reads the file again when the desktop changed it since the last look.
   static CutefishSystemConfig refresh() {
-    final current = CutefishSystemConfig.current;
-    final stamp = _file()?.existsSync() == true ? _file()!.lastModifiedSync() : null;
-    if (stamp != _stamp) {
+    final file = _file();
+    final stamp = (file != null && file.existsSync()) ? file.lastModifiedSync() : null;
+    if (!_read || stamp != _stamp) {
+      _read = true;
+      _lastModified = null;
       _cached = _load();
-      _stamp = stamp;
-      return _cached ?? current;
+      _stamp = _lastModified;
     }
-    return current;
+    return _cached ?? const CutefishSystemConfig();
+  }
+
+  static void _startWatching() {
+    if (_watching || !checkPlatform([TargetPlatform.linux])) {
+      return;
+    }
+    final file = _file();
+    if (file == null) {
+      return;
+    }
+    _watching = true;
+    current;
+
+    void check() {
+      final before = _cached ?? const CutefishSystemConfig();
+      final after = refresh();
+      if (before.darkMode != after.darkMode || before.accentIndex != after.accentIndex || before.fontFamily != after.fontFamily) {
+        _changes.changed();
+      }
+    }
+
+    try {
+      final dir = file.parent;
+      if (dir.existsSync() && FileSystemEntity.isWatchSupported) {
+        dir.watch().listen(
+          (_) {
+            // Let the write finish, then look.
+            scheduleMicrotask(check);
+          },
+          onError: (_) {},
+        );
+      }
+    } catch (_) {
+      // A watch is only an accelerator; the poll below still catches changes.
+    }
+    Timer.periodic(const Duration(seconds: 1), (_) => check());
   }
 
   static File? _file() {
@@ -128,6 +177,10 @@ class CutefishSystemConfig {
   Color get accent => cutefishAccents[accentIndex ?? 0];
 }
 
+class _CutefishConfigNotifier extends ChangeNotifier {
+  void changed() => notifyListeners();
+}
+
 /// The desktop's colours and metrics for one brightness.
 class CutefishPalette {
   final Brightness brightness;
@@ -185,13 +238,15 @@ class CutefishPalette {
       return CutefishPalette._(
         brightness: brightness,
         highlight: highlight,
-        background: oled ? const Color(0xFF000000) : const Color(0xFF1C1C1D),
-        secondBackground: oled ? const Color(0xFF121213) : const Color(0xFF2C2C2D),
-        alternateBackground: oled ? const Color(0xFF232324) : const Color(0xFF3C3C3D),
+        // As in Cutefish Files: the sidebar is the darker surface, the page
+        // beside it the lighter one, and cards sit a step above the page.
+        background: oled ? const Color(0xFF121213) : const Color(0xFF262627),
+        secondBackground: oled ? const Color(0xFF232324) : const Color(0xFF2C2C2D),
+        alternateBackground: oled ? const Color(0xFF333334) : const Color(0xFF3C3C3D),
         text: text,
         disabledText: disabled,
         destructive: const Color(0xFFFF453A),
-        sidebarBackground: oled ? const Color(0xFF101011) : const Color(0xFF262627),
+        sidebarBackground: oled ? const Color(0xFF000000) : const Color(0xFF1C1C1D),
         sidebarSelection: text.withValues(alpha: 0.10),
         separator: text.withValues(alpha: 0.12),
         tile: text.withValues(alpha: 0.10),

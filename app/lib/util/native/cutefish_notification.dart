@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:dbus/dbus.dart';
 import 'package:flutter/foundation.dart';
+import 'package:localsend_app/config/app_info.dart';
 import 'package:localsend_app/gen/assets.gen.dart';
 import 'package:localsend_app/util/native/platform_check.dart';
 import 'package:logging/logging.dart';
@@ -29,7 +30,7 @@ class CutefishNotification {
   static const _interface = 'org.freedesktop.Notifications';
   static const _cutefishService = 'org.cutefish.Notification';
   static const _cutefishInterface = 'org.cutefish.Notification';
-  static const _desktopEntry = 'localsend';
+  static const _desktopEntry = kDesktopEntry;
   static final _path = DBusObjectPath('/org/freedesktop/Notifications');
   static final _cutefishPath = DBusObjectPath('/Notification');
 
@@ -114,7 +115,7 @@ class CutefishNotification {
         _interface,
         'Notify',
         [
-          DBusString('LocalSend'),
+          DBusString(kAppName),
           DBusUint32(0),
           DBusString(_iconPath()),
           DBusString(summary),
@@ -237,11 +238,15 @@ class CutefishNotification {
   /// mark even when no icon theme names it.
   static String _iconPath() {
     try {
-      final candidate = p.join(p.dirname(Platform.resolvedExecutable), 'data', 'flutter_assets', Assets.img.logo512.path);
-      if (File(candidate).existsSync()) {
-        return candidate;
+      for (final candidate in [
+        '/usr/share/icons/hicolor/512x512/apps/cutefish-drop.png',
+        p.join(p.dirname(Platform.resolvedExecutable), 'data', 'flutter_assets', Assets.img.logo512.path),
+      ]) {
+        if (File(candidate).existsSync()) {
+          return candidate;
+        }
       }
     } catch (_) {}
-    return 'localsend';
+    return kDesktopEntry;
   }
 }

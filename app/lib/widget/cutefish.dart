@@ -1,6 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:localsend_app/config/theme.dart';
 import 'package:localsend_app/gen/assets.gen.dart';
+import 'package:localsend_app/util/native/platform_check.dart';
+import 'package:window_manager/window_manager.dart';
 
 /// A selected category tile's fill: the badge colour, darkened only as far as
 /// the white text needs to read on it as large bold text (3:1).
@@ -56,11 +60,449 @@ class CutefishDestination {
   const CutefishDestination({required this.label, required this.icon});
 }
 
+/// Lets the user move the window by dragging an empty header area, and
+/// maximize or restore it with a double click, as a title bar does.
+class CutefishWindowDragRegion extends StatelessWidget {
+  final Widget child;
+
+  const CutefishWindowDragRegion({required this.child, super.key});
+
+  static bool get supported => checkPlatform([TargetPlatform.linux, TargetPlatform.macOS, TargetPlatform.windows]);
+
+  @override
+  Widget build(BuildContext context) {
+    if (!supported) {
+      return child;
+    }
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onPanStart: (_) async {
+        try {
+          await windowManager.startDragging();
+        } catch (_) {}
+      },
+      onDoubleTap: () async {
+        try {
+          if (await windowManager.isMaximized()) {
+            await windowManager.unmaximize();
+          } else {
+            await windowManager.maximize();
+          }
+        } catch (_) {}
+      },
+      child: child,
+    );
+  }
+}
+
+/// The Cutefish window buttons (close, minimize, maximize or restore) as the
+/// desktop's toolkit draws them: round glass plates, 22 px, 6 px apart, in the
+/// top left corner of the window.
+class CutefishWindowControls extends StatefulWidget {
+  const CutefishWindowControls({super.key});
+
+  @override
+  State<CutefishWindowControls> createState() => _CutefishWindowControlsState();
+}
+
+class _CutefishWindowControlsState extends State<CutefishWindowControls> with WindowListener {
+  bool _maximized = false;
+  bool _active = true;
+  int _hovered = -1;
+  int _pressed = -1;
+
+  @override
+  void initState() {
+    super.initState();
+    if (CutefishWindowDragRegion.supported) {
+      windowManager.addListener(this);
+      unawaited(_sync());
+    }
+  }
+
+  Future<void> _sync() async {
+    try {
+      final maximized = await windowManager.isMaximized();
+      final focused = await windowManager.isFocused();
+      if (!mounted) {
+        return;
+      }
+      if (maximized != _maximized || focused != _active) {
+        setState(() {
+          _maximized = maximized;
+          _active = focused;
+        });
+      }
+    } catch (_) {}
+  }
+
+  @override
+  void dispose() {
+    if (CutefishWindowDragRegion.supported) {
+      windowManager.removeListener(this);
+    }
+    super.dispose();
+  }
+
+  @override
+  void onWindowFocus() {
+    if (mounted) {
+      setState(() => _active = true);
+    }
+  }
+
+  @override
+  void onWindowBlur() {
+    if (mounted) {
+      setState(() => _active = false);
+    }
+  }
+
+  @override
+  void onWindowMaximize() {
+    if (mounted) {
+      setState(() => _maximized = true);
+    }
+  }
+
+  @override
+  void onWindowUnmaximize() {
+    if (mounted) {
+      setState(() => _maximized = false);
+    }
+  }
+
+  Future<void> _close() async {
+    try {
+      await windowManager.close();
+    } catch (_) {}
+  }
+
+  Future<void> _minimize() async {
+    try {
+      await windowManager.minimize();
+    } catch (_) {}
+  }
+
+  Future<void> _toggleMaximize() async {
+    try {
+      if (await windowManager.isMaximized()) {
+        await windowManager.unmaximize();
+      } else {
+        await windowManager.maximize();
+      }
+    } catch (_) {}
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final palette = CutefishPalette.of(context);
+    final types = [_WindowControlKind.close, _WindowControlKind.minimize, _maximized ? _WindowControlKind.restore : _WindowControlKind.maximize];
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        for (var i = 0; i < types.length; i++) ...[
+          if (i > 0) const SizedBox(width: 6),
+          _WindowControlButton(
+            type: types[i],
+            dark: palette.isDark,
+            active: _active,
+            hovered: _hovered == i,
+            pressed: _pressed == i,
+            onEnter: () => setState(() => _hovered = i),
+            onExit: () => setState(() {
+              if (_hovered == i) {
+                _hovered = -1;
+              }
+              if (_pressed == i) {
+                _pressed = -1;
+              }
+            }),
+            onDown: () => setState(() => _pressed = i),
+            onUp: () => setState(() {
+              if (_pressed == i) {
+                _pressed = -1;
+              }
+            }),
+            onTap: i == 0 ? _close : (i == 1 ? _minimize : _toggleMaximize),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
+enum _WindowControlKind { close, minimize, maximize, restore }
+
+class _WindowControlButton extends StatelessWidget {
+  final _WindowControlKind type;
+  final bool dark;
+  final bool active;
+  final bool hovered;
+  final bool pressed;
+  final VoidCallback onEnter;
+  final VoidCallback onExit;
+  final VoidCallback onDown;
+  final VoidCallback onUp;
+  final VoidCallback onTap;
+
+  const _WindowControlButton({
+    required this.type,
+    required this.dark,
+    required this.active,
+    required this.hovered,
+    required this.pressed,
+    required this.onEnter,
+    required this.onExit,
+    required this.onDown,
+    required this.onUp,
+    required this.onTap,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return MouseRegion(
+      cursor: SystemMouseCursors.click,
+      onEnter: (_) => onEnter(),
+      onExit: (_) => onExit(),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTapDown: (_) => onDown(),
+        onTapUp: (_) => onUp(),
+        onTapCancel: onUp,
+        onTap: onTap,
+        child: CustomPaint(
+          size: const Size.square(22),
+          painter: _WindowPlatePainter(type: type, dark: dark, active: active, hovered: hovered, pressed: pressed),
+        ),
+      ),
+    );
+  }
+}
+
+/// The plate and glyph of one window button, after cutefish-toolkit's
+/// `ui/window_controls.cpp`.
+class _WindowPlatePainter extends CustomPainter {
+  final _WindowControlKind type;
+  final bool dark;
+  final bool active;
+  final bool hovered;
+  final bool pressed;
+
+  const _WindowPlatePainter({required this.type, required this.dark, required this.active, required this.hovered, required this.pressed});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const white = Colors.white;
+    const black = Colors.black;
+    final side = size.shortestSide;
+    final center = size.center(Offset.zero);
+    final rect = Rect.fromCircle(center: center, radius: side / 2);
+    final strong = active || hovered || pressed;
+    final overlay = pressed ? 0.08 : (hovered ? 0.04 : 0.0);
+    final body = dark ? 0.25 : 1.0;
+
+    if (!dark) {
+      canvas.drawCircle(
+        center.translate(0, 1),
+        side / 2,
+        Paint()
+          ..color = black.withValues(alpha: 0.04)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 1.6),
+      );
+    }
+
+    canvas.save();
+    canvas.clipPath(Path()..addOval(rect));
+    // Lit a little in the middle of its lower half.
+    canvas.drawRect(
+      rect,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.centerLeft,
+          end: Alignment.centerRight,
+          colors: [
+            white.withValues(alpha: 0.04 * body),
+            white.withValues(alpha: 0.20 * body),
+            white.withValues(alpha: 0.04 * body),
+          ],
+        ).createShader(Rect.fromLTWH(rect.left, 0, rect.width, 1)),
+    );
+    canvas.drawRect(
+      rect,
+      Paint()
+        ..shader = LinearGradient(
+          begin: Alignment.topCenter,
+          end: Alignment.bottomCenter,
+          colors: [
+            white.withValues(alpha: 0),
+            white.withValues(alpha: 0),
+            white.withValues(alpha: 0.32 * body),
+            white.withValues(alpha: 0.32 * body),
+          ],
+          stops: const [0, 0.3, 0.75, 1],
+        ).createShader(rect),
+    );
+    if (!dark) {
+      // White along the inside of the top and bottom edges.
+      canvas.drawRect(
+        rect,
+        Paint()
+          ..shader = LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [
+              white,
+              white,
+              white.withValues(alpha: 0.5),
+              white.withValues(alpha: 0.25),
+              white.withValues(alpha: 0),
+              white.withValues(alpha: 0),
+              white.withValues(alpha: 0.3),
+              white.withValues(alpha: 0.6),
+              white,
+              white,
+            ],
+            stops: const [0, 0.035, 0.07, 0.12, 0.25, 0.85, 0.93, 0.955, 0.97, 1],
+          ).createShader(rect),
+      );
+    }
+    if (overlay > 0) {
+      final tint = dark ? white : black;
+      canvas.drawRect(rect, Paint()..color = tint.withValues(alpha: overlay));
+    }
+    canvas.restore();
+
+    if (dark) {
+      // A half point dark line just outside the sides, fading out at the top
+      // and bottom, and light just inside the top and the brighter bottom.
+      final outer = rect.inflate(0.5);
+      canvas.drawCircle(
+        center,
+        side / 2 + 0.5,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1
+          ..shader = LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [black.withValues(alpha: 0), black.withValues(alpha: 0.45), black.withValues(alpha: 0.45), black.withValues(alpha: 0)],
+            stops: const [0, 0.32, 0.68, 1],
+          ).createShader(outer),
+      );
+      final inner = rect.deflate(0.25);
+      canvas.drawCircle(
+        center,
+        side / 2 - 0.25,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1
+          ..shader = LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [white.withValues(alpha: 0.55), white.withValues(alpha: 0.08), white.withValues(alpha: 0.05), white.withValues(alpha: 0.62)],
+            stops: const [0, 0.22, 0.7, 1],
+          ).createShader(inner),
+      );
+    } else {
+      // The light plate's thin rim, darkest at the middle of its height.
+      final rimRect = rect.deflate(0.5);
+      canvas.drawCircle(
+        center,
+        side / 2 - 0.5,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 1
+          ..shader = LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [black.withValues(alpha: 0.10), black.withValues(alpha: 0.32), black.withValues(alpha: 0.14)],
+            stops: const [0, 0.5, 1],
+          ).createShader(rimRect),
+      );
+    }
+
+    // The glyph, 14 px in the 22 px plate, in the toolkit's own paths.
+    final iconSize = side * 14 / 22;
+    final k = iconSize / 14;
+    final origin = center - Offset(iconSize / 2, iconSize / 2);
+    final ink = (dark ? white : const Color(0xFF0C0C0C)).withValues(alpha: strong ? 1.0 : 0.72);
+    final glyph = _glyphPath(type, k).shift(origin);
+    canvas.drawPath(
+      glyph,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.12 * k
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round
+        ..color = ink,
+    );
+  }
+
+  static Path _glyphPath(_WindowControlKind type, double k) {
+    final p = Path();
+    switch (type) {
+      case _WindowControlKind.close:
+        p.moveTo(3.967 * k, 3.967 * k);
+        p.lineTo(10.033 * k, 10.033 * k);
+        p.moveTo(10.033 * k, 3.967 * k);
+        p.lineTo(3.967 * k, 10.033 * k);
+      case _WindowControlKind.minimize:
+        p.moveTo(3.267 * k, 6.4 * k);
+        p.lineTo(10.733 * k, 6.4 * k);
+      case _WindowControlKind.maximize:
+        p.moveTo(7.5 * k, 3.6 * k);
+        p.lineTo(10.4 * k, 3.6 * k);
+        p.lineTo(10.4 * k, 6.5 * k);
+        p.moveTo(6.5 * k, 10.4 * k);
+        p.lineTo(3.6 * k, 10.4 * k);
+        p.lineTo(3.6 * k, 7.5 * k);
+      case _WindowControlKind.restore:
+        p.moveTo(8.45 * k, 3.05 * k);
+        p.lineTo(8.45 * k, 5.55 * k);
+        p.lineTo(10.95 * k, 5.55 * k);
+        p.moveTo(5.55 * k, 10.95 * k);
+        p.lineTo(5.55 * k, 8.45 * k);
+        p.lineTo(3.05 * k, 8.45 * k);
+    }
+    return p;
+  }
+
+  @override
+  bool shouldRepaint(_WindowPlatePainter oldDelegate) {
+    return oldDelegate.type != type ||
+        oldDelegate.dark != dark ||
+        oldDelegate.active != active ||
+        oldDelegate.hovered != hovered ||
+        oldDelegate.pressed != pressed;
+  }
+}
+
+/// The top of the sidebar: room for the window buttons, and a drag area
+/// beside them, as Cutefish's own windows leave the top left corner free.
+class _CutefishWindowBar extends StatelessWidget {
+  const _CutefishWindowBar();
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 46,
+      child: Stack(
+        children: [
+          if (CutefishWindowDragRegion.supported)
+            const Positioned.fill(
+              child: CutefishWindowDragRegion(child: SizedBox.expand()),
+            ),
+          const Positioned(left: 8, top: 8, child: CutefishWindowControls()),
+        ],
+      ),
+    );
+  }
+}
+
 /// The window's first column: the primary places as category tiles two to a
-/// row, the rest as rows under them. Cutefish's Passwords window has this
-/// shape, with its tiles, counts and section lines.
+/// row, the rest as rows under them, under the window buttons.
 class CutefishSidebar extends StatelessWidget {
-  final String title;
   final List<CutefishDestination> destinations;
   final int selectedIndex;
   final ValueChanged<int> onDestinationSelected;
@@ -70,7 +512,6 @@ class CutefishSidebar extends StatelessWidget {
   final Widget? footer;
 
   const CutefishSidebar({
-    required this.title,
     required this.destinations,
     required this.selectedIndex,
     required this.onDestinationSelected,
@@ -95,27 +536,7 @@ class CutefishSidebar extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Padding(
-            padding: const EdgeInsets.fromLTRB(16, 18, 16, 16),
-            child: Row(
-              children: [
-                const CutefishAppMark(size: 26),
-                const SizedBox(width: 9),
-                Expanded(
-                  child: Text(
-                    title,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w700,
-                      color: palette.text,
-                    ),
-                  ),
-                ),
-              ],
-            ),
-          ),
+          const _CutefishWindowBar(),
           Expanded(
             child: ListView(
               padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
@@ -279,27 +700,29 @@ class CutefishPageHeader extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Text(
-                  title,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: palette.text, height: 1.2),
-                ),
-                if (subtitle != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 2),
-                    child: Text(
-                      subtitle!,
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(fontSize: 12.5, color: palette.disabledText),
-                    ),
+            child: CutefishWindowDragRegion(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 22, fontWeight: FontWeight.w700, color: palette.text, height: 1.2),
                   ),
-              ],
+                  if (subtitle != null)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: Text(
+                        subtitle!,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(fontSize: 12.5, color: palette.disabledText),
+                      ),
+                    ),
+                ],
+              ),
             ),
           ),
           if (actions.isNotEmpty) ...[

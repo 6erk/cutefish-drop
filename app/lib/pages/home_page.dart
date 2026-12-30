@@ -119,7 +119,6 @@ class _HomePageState extends State<HomePage> with Refena {
               selectedIndex: vm.currentTab.index,
               menu: sidebar
                   ? CutefishSidebar(
-                      title: t.appName,
                       selectedIndex: vm.currentTab.index,
                       onDestinationSelected: (index) => vm.changeTab(HomeTab.values[index]),
                       destinations: [
