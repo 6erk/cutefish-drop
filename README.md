@@ -9,7 +9,6 @@ A local file transfer app for Cutefish Desktop. Send files, folders and messages
 </div>
 
 - [Features](#features)
-- [Screenshots](#screenshots)
 - [Installation](#installation)
 - [Build from source](#build-from-source)
 - [Credits and license](#credits-and-license)
@@ -30,10 +29,6 @@ No account, no cloud and no server: devices find each other on the same Wi-Fi or
 - 🖥️ **Stays out of the way** - Runs in the system tray. Close the window and Drop keeps receiving in the background.
 - 🌍 **Translated** - All the languages of LocalSend, with Drop's own name and strings translated.
 - 🤝 **Works with LocalSend** - Compatible with LocalSend apps on Android, iOS, Windows, macOS and Linux.
-
-## Screenshots
-
-<img src="screenshots/drop.png" alt="Drop Receive tab on Cutefish, with the new round logo" width="920">
 
 ## Installation
 
