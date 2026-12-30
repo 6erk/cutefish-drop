@@ -276,12 +276,12 @@ static void my_application_activate(GApplication* application) {
     }
   }
 
-  // Cutefish Drop draws its own title area: the Cutefish round window buttons
+  // Drop draws its own title area: the Cutefish round window buttons
   // and the drag region live in the app's header row, as in Cutefish Files,
   // so the window has no GTK header bar, no client-side frame and no
   // compositor title bar. The title stays set for the task switcher and
   // the overview.
-  gtk_window_set_title(window, "Cutefish Drop");
+  gtk_window_set_title(window, "Drop");
   gtk_window_set_decorated(window, FALSE);
 
   gtk_window_set_default_size(window, 400, 500);
@@ -377,7 +377,7 @@ MyApplication* my_application_new() {
   // the application to be recognized beyond its binary name.
   g_set_prgname(APPLICATION_ID);
   // Use a readable application name for the system tray.
-  g_set_application_name("Cutefish Drop");
+  g_set_application_name("Drop");
 
   return MY_APPLICATION(g_object_new(my_application_get_type(),
                                      "application-id", APPLICATION_ID,

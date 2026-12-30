@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:localsend_app/config/app_info.dart';
 import 'package:localsend_app/gen/assets.gen.dart';
 
 class LocalSendLogo extends StatelessWidget {
@@ -25,7 +26,7 @@ class LocalSendLogo extends StatelessWidget {
         children: [
           logo,
           Text(
-            'LocalSend',
+            kAppName,
             style: TextStyle(fontSize: size * 0.18, fontWeight: FontWeight.bold),
             textAlign: TextAlign.center,
           ),
