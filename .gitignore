@@ -1,24 +1,15 @@
 .idea
 
-# Pub workspace resolution output
-/.dart_tool/
+# CMake build output
+/build/
 
 # Rust workspace build output
 /target/
+/packages/*/target/
 
-# Linux AppImage
-/app/AppDir
-/app/appimage-build
-
-.refena_inspector/
-
-/secrets
-
-# FVM Version Cache
-.fvm/
-
-# macOS
+# Local test output
+.drop-test/
+*.o
+*.a
 .DS_Store
-
-# Generated at build time by makepri (see support/scripts/compile_windows_msix_helper.ps1)
-/support/build/msix/content/resources.pri
+/secrets

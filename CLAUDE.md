@@ -1,7 +1,7 @@
 # CLAUDE.md
 
-Always use **`fvm flutter`** / **`fvm dart`**, never the bare `flutter` / `dart` binaries — this repo pins its
-Flutter version in `.fvmrc` and the system-wide toolchain will not match it.
+The app is C++20 with Skia through the Cutefish Toolkit (`cutefish-toolkit`); the protocol runs in the
+Rust `drop-engine` static library. Do not add Flutter or Dart code.
 
 Full guidance for this repository lives in AGENTS.md:
 

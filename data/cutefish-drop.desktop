@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Drop
+Name[de]=Drop
+GenericName=File Transfer
+Comment=Share files and messages with nearby devices
+Exec=cutefish-drop %F
+Icon=cutefish-drop
+Terminal=false
+Categories=Network;FileTransfer;Utility;
+StartupNotify=true
+StartupWMClass=org.cutefish.drop
+SingleMainWindow=true
